@@ -50,7 +50,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,s
 header{padding:14px max(3vw,16px) 10px;display:grid;gap:8px}
 h1{font-size:clamp(24px,2.8vw,34px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 .sub{color:var(--mute);margin:4px 0 0;font-size:15px}
-.why{color:var(--ink);font-weight:600;white-space:nowrap;text-underline-offset:3px}
+.corner{display:flex;align-items:center;gap:8px;flex:none}
+.why{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.why .ws{display:none}.why:hover{background:var(--panel)}.why:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .lang{min-height:38px;padding:0 12px;font-size:14px;flex:none}
 .ic{margin-right:6px}
@@ -142,7 +144,7 @@ body.poster .maps{border:0}body.poster .pane{height:100vh;min-height:0}
 body.poster .legend{display:none}
 @media(max-width:900px){.maps.two{grid-template-columns:minmax(0,1fr)}.maps.two .pane{height:52vh;min-height:340px}.maps.two .pane+.pane{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.below{grid-template-columns:minmax(0,1fr)}.legend{width:calc(100% - 32px)}
-  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{font-size:13px;margin-top:2px}.sub .desc{display:none}
+  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{display:none}.why .wl{display:none}.why .ws{display:inline}
   .top,.opts{gap:8px 10px}
   .seg.big,.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
   .seg.big button,.presets button{white-space:nowrap;flex:none}
@@ -159,9 +161,9 @@ body.poster .legend{display:none}
   <div class="head">
     <div>
       <h1 id="title" data-i="title">How far can you reach in 45 minutes?</h1>
-      <p class="sub"><span class="desc" data-i="desc">From any point in Athens, by public transport or by car, at any time of a working day. Click the map to move the start. </span><a href="about.html" class="why" data-i="why">Why this map →</a></p>
+      <p class="sub"><span class="desc" data-i="desc">From any point in Athens, by public transport or by car, at any time of a working day. Click the map to move the start.</span></p>
     </div>
-    <button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button>
+    <div class="corner"><a href="about.html" class="why"><span class="wl" data-i="why">Why this map →</span><span class="ws" data-i="why.s">About</span></a><button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button></div>
   </div>
   <div class="top">
   <div class="seg big" role="group" aria-label="Map view" data-ia="ga.view">
@@ -222,7 +224,7 @@ let LANG = ['el','en'].includes(qLang) ? qLang : (localStorage.getItem('lang') =
 const EL_STATIC = {
   'title':'Πόσο μακριά μπορείς να φτάσεις σε 45 λεπτά;',
   'desc':'Από οποιοδήποτε σημείο της Αθήνας, με ΜΜΜ ή με αυτοκίνητο, οποιαδήποτε ώρα μιας εργάσιμης. Πάτα στον χάρτη για να αλλάξεις αφετηρία. ',
-  'why':'Γιατί αυτός ο χάρτης →',
+  'why':'Γιατί αυτός ο χάρτης →', 'why.s':'Σχετικά',
   'ga.view':'Προβολή χάρτη', 'ga.budget':'Χρονικό όριο', 'ga.presets':'Γρήγορες ώρες αναχώρησης', 'ga.click':'Τι κάνει ένα κλικ στον χάρτη',
   'v.pt':'ΜΜΜ', 'v.pt.h':'Χρόνος διαδρομής ως κάθε δρόμο, με τα πόδια και με λεωφορείο, τρόλεϊ, μετρό, τραμ και Προαστιακό, με βάση τα πραγματικά δρομολόγια.',
   'v.car':'Αυτοκίνητο', 'v.car.h':'Χρόνος διαδρομής με αυτοκίνητο, με μοντέλο κυκλοφορίας. Αχνοί δρόμοι: το αυτοκίνητο απλώς περνά. Έντονοι: έχεις παρκάρει και έφτασες με τα πόδια.',
