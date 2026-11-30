@@ -50,7 +50,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,s
 header{padding:14px max(3vw,16px) 10px;display:grid;gap:8px}
 h1{font-size:clamp(24px,2.8vw,34px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 .sub{color:var(--mute);margin:4px 0 0;font-size:15px}
-.why{color:var(--ink);font-weight:600;white-space:nowrap;text-underline-offset:3px}
+.corner{display:flex;align-items:center;gap:8px;flex:none}
+.why{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.why .ws{display:none}.why:hover{background:var(--panel)}.why:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .lang{min-height:38px;padding:0 12px;font-size:14px;flex:none}
 .ic{margin-right:6px}
@@ -142,7 +144,7 @@ body.poster .maps{border:0}body.poster .pane{height:100vh;min-height:0}
 body.poster .legend{display:none}
 @media(max-width:900px){.maps.two{grid-template-columns:minmax(0,1fr)}.maps.two .pane{height:52vh;min-height:340px}.maps.two .pane+.pane{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.below{grid-template-columns:minmax(0,1fr)}.legend{width:calc(100% - 32px)}
-  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{font-size:13px;margin-top:2px}.sub .desc{display:none}
+  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{display:none}.why .wl{display:none}.why .ws{display:inline}
   .top,.opts{gap:8px 10px}
   .seg.big,.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
   .seg.big button,.presets button{white-space:nowrap;flex:none}
@@ -159,9 +161,9 @@ body.poster .legend{display:none}
   <div class="head">
     <div>
       <h1 id="title" data-i="title">How far can you reach in 45 minutes?</h1>
-      <p class="sub"><span class="desc" data-i="desc">From any point in Athens, by public transport or by car, at any time of a working day. Click the map to move the start. </span><a href="about.html" class="why" data-i="why">Why this map →</a></p>
+      <p class="sub"><span class="desc" data-i="desc">From any point in Athens, by public transport or by car, at any time of a working day. Click the map to move the start.</span></p>
     </div>
-    <button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button>
+    <div class="corner"><a href="about.html" class="why"><span class="wl" data-i="why">Why this map →</span><span class="ws" data-i="why.s">About</span></a><button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button></div>
   </div>
   <div class="top">
   <div class="seg big" role="group" aria-label="Map view" data-ia="ga.view">
@@ -199,7 +201,7 @@ body.poster .legend{display:none}
     <p class="note" style="margin-top:8px" data-i="area.note">Land area with at least one reachable street, counted in 100 m × 100 m squares. For scale, the Municipality of Athens covers about 39 km².</p>
     <p class="note" id="note"></p>
     <details><summary data-i="car.sum">How car travel times are modelled</summary>
-      <p data-i="car.p1">There is no live traffic feed here, so driving uses a typical-weekday model: free-flow speed by road type, multiplied by a congestion factor that follows a working day (morning peak 08:00–09:00, afternoon peak 14:30–15:30, a smaller evening peak, light traffic late at night) and is stronger on arterials than on motorways or side streets. One-way streets are respected and every junction adds a delay. Inside ~2.5 km of Syntagma travel is a further 15% slower.</p>
+      <p data-i="car.p1">There is no live traffic feed here, so driving uses a typical-weekday model: free-flow speed by road type, multiplied by a congestion factor that follows a working day (a sharp morning peak 08:00–09:00, busy again from about 15:00 to 19:00, light traffic late at night) and is stronger on arterials than on side streets. The timing and strength of congestion on main roads are fitted to a year of weekday readings from the Region of Attica’s road traffic sensors. One-way streets are respected and every junction adds a delay. Inside ~2.5 km of Syntagma travel is a further 15% slower.</p>
       <table id="carmodel"></table>
       <p data-i="car.p2">With parking on, the trip is: 2 min to reach the car, drive to a parking spot, spend time finding a space there (8 min within 2 km of Syntagma, 5 min within 4 km, 3 min within 8 km, 1 min further out), then walk to the destination. Parking a little further away and walking is allowed, and so is not taking the car at all. On the car map, faint streets are ones the car drives past; solid streets are ones you have actually arrived at.</p>
     </details>
@@ -222,7 +224,7 @@ let LANG = ['el','en'].includes(qLang) ? qLang : (localStorage.getItem('lang') =
 const EL_STATIC = {
   'title':'Πόσο μακριά μπορείς να φτάσεις σε 45 λεπτά;',
   'desc':'Από οποιοδήποτε σημείο της Αθήνας, με ΜΜΜ ή με αυτοκίνητο, οποιαδήποτε ώρα μιας εργάσιμης. Πάτα στον χάρτη για να αλλάξεις αφετηρία. ',
-  'why':'Γιατί αυτός ο χάρτης →',
+  'why':'Γιατί αυτός ο χάρτης →', 'why.s':'Σχετικά',
   'ga.view':'Προβολή χάρτη', 'ga.budget':'Χρονικό όριο', 'ga.presets':'Γρήγορες ώρες αναχώρησης', 'ga.click':'Τι κάνει ένα κλικ στον χάρτη',
   'v.pt':'ΜΜΜ', 'v.pt.h':'Χρόνος διαδρομής ως κάθε δρόμο, με τα πόδια και με λεωφορείο, τρόλεϊ, μετρό, τραμ και Προαστιακό, με βάση τα πραγματικά δρομολόγια.',
   'v.car':'Αυτοκίνητο', 'v.car.h':'Χρόνος διαδρομής με αυτοκίνητο, με μοντέλο κυκλοφορίας. Αχνοί δρόμοι: το αυτοκίνητο απλώς περνά. Έντονοι: έχεις παρκάρει και έφτασες με τα πόδια.',
@@ -248,7 +250,7 @@ const EL_STATIC = {
   'area.h':'Έκταση που φτάνεις',
   'area.note':'Έκταση με τουλάχιστον έναν δρόμο που φτάνεις, μετρημένη σε τετράγωνα 100 μ. × 100 μ. Για σύγκριση, ο Δήμος Αθηναίων καλύπτει περίπου 39 km².',
   'car.sum':'Πώς υπολογίζονται οι χρόνοι με αυτοκίνητο',
-  'car.p1':'Δεν υπάρχουν εδώ ζωντανά δεδομένα κυκλοφορίας, οπότε η οδήγηση βασίζεται σε μοντέλο μιας τυπικής εργάσιμης: ταχύτητα ελεύθερης ροής ανά τύπο δρόμου, πολλαπλασιασμένη με συντελεστή συμφόρησης που ακολουθεί την ημέρα (πρωινή αιχμή 08:00–09:00, απογευματινή αιχμή 14:30–15:30, μικρότερη βραδινή αιχμή, λίγη κίνηση αργά τη νύχτα) και είναι ισχυρότερος στις αρτηρίες απ’ ό,τι στους αυτοκινητόδρομους ή στους μικρούς δρόμους. Οι μονόδρομοι τηρούνται και κάθε διασταύρωση προσθέτει καθυστέρηση. Σε ακτίνα ~2,5 χλμ. από το Σύνταγμα η κίνηση είναι επιπλέον 15% πιο αργή.',
+  'car.p1':'Δεν υπάρχουν εδώ ζωντανά δεδομένα κυκλοφορίας, οπότε η οδήγηση βασίζεται σε μοντέλο μιας τυπικής εργάσιμης: ταχύτητα ελεύθερης ροής ανά τύπο δρόμου, πολλαπλασιασμένη με συντελεστή συμφόρησης που ακολουθεί την ημέρα (έντονη πρωινή αιχμή 08:00–09:00, πάλι αυξημένη κίνηση περίπου 15:00–19:00, λίγη κίνηση αργά τη νύχτα) και είναι ισχυρότερος στις αρτηρίες απ’ ό,τι στους μικρούς δρόμους. Η χρονική κατανομή και η ένταση της συμφόρησης στους κύριους δρόμους έχουν προσαρμοστεί σε μετρήσεις ενός έτους από τους αισθητήρες κυκλοφορίας της Περιφέρειας Αττικής. Οι μονόδρομοι τηρούνται και κάθε διασταύρωση προσθέτει καθυστέρηση. Σε ακτίνα ~2,5 χλμ. από το Σύνταγμα η κίνηση είναι επιπλέον 15% πιο αργή.',
   'car.p2':'Με τη στάθμευση ενεργή, η διαδρομή είναι: 2 λεπτά ως το αυτοκίνητο, οδήγηση ως ένα σημείο στάθμευσης, χρόνος για να βρεις θέση εκεί (8 λεπτά σε ακτίνα 2 χλμ. από το Σύνταγμα, 5 λεπτά ως τα 4 χλμ., 3 λεπτά ως τα 8 χλμ., 1 λεπτό πιο μακριά) και μετά περπάτημα ως τον προορισμό. Μπορείς να παρκάρεις λίγο πιο μακριά και να περπατήσεις, ή και να μην πάρεις καθόλου το αυτοκίνητο. Στον χάρτη αυτοκινήτου, οι αχνοί δρόμοι είναι εκείνοι από όπου απλώς περνά το αυτοκίνητο· οι έντονοι είναι εκείνοι όπου έχεις πραγματικά φτάσει.',
   'places.h':'Χρόνος ως γνωστά σημεία',
   'foot1':'<b>Ιωάννης Τσούρος</b> · <a href="https://www.jtsouros.site/">Ιστότοπος</a> · <a href="https://github.com/acesonic7">GitHub</a> · <a href="https://www.linkedin.com/in/ioannis-tsouros-ba582243">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=nahTqW0AAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/acesonic7/AthensPTComparisonMaps">Πηγαίος κώδικας</a> · <a href="about.html">Σχετικά με τον χάρτη</a>',
@@ -313,10 +315,13 @@ applyStatic();
 // car model: class 0 motorway,1 trunk,2 primary,3 secondary,4 tertiary,5 residential,6 living street,7 pedestrian
 const CLASS = ['Motorway','Trunk road','Primary','Secondary','Tertiary','Residential','Living street'];
 const FREE_KMH = [95, 65, 45, 38, 32, 25, 12, 0];
-const PEAK_MULT = [1.7, 1.8, 1.8, 1.7, 1.5, 1.3, 1.1, 1];
+// trunk, primary, secondary, tertiary fitted to Region of Attica detector speeds (weekdays Sep 2025–Sep 2026,
+// prep/traffic_profile.py + prep/fit_profile.py); motorway, residential, living street not yet measured
+const PEAK_MULT = [1.7, 1.5, 1.5, 1.75, 1.5, 1.3, 1.1, 1];
 const JUNC_S = [0, 4, 6, 5, 4, 2, 1, 0];
-// share of peak congestion by hour of a working day (morning peak 08–09, afternoon peak 14:30–15:30, evening 18–19)
-const PROFILE = [[0,.05],[5,.05],[6,.15],[6.5,.3],[7,.55],[7.5,.85],[8,1],[9,.95],[9.5,.8],[10,.6],[11,.55],[12.5,.6],[13.5,.75],[14.5,.9],[15.5,.85],[16.5,.7],[17.5,.75],[19,.8],[20,.6],[21,.4],[22,.25],[23,.15],[24.5,.05]];
+// share of peak congestion by hour of a working day, fitted to the same detectors (value at mid-hour):
+// sharp morning peak 08–09, busy 15:00–19:00, quiet after 21:00; hours past midnight repeat 00–05
+const PROFILE = [[.5,.16],[1.5,.12],[2.5,.09],[3.5,.08],[4.5,.1],[5.5,.15],[6.5,.25],[7.5,.55],[8.5,1],[9.5,.85],[10.5,.61],[11.5,.55],[12.5,.58],[13.5,.62],[14.5,.72],[15.5,.86],[16.5,.8],[17.5,.86],[18.5,.82],[19.5,.54],[20.5,.37],[21.5,.3],[22.5,.22],[23.5,.19],[24.5,.16],[25.5,.12],[26.5,.09],[27.5,.08],[28.5,.1],[29.5,.15]];
 let net, pt, meta, adjOff, adjE, origin = {x:0, y:0, pin:{m:0, near:false}}, dep = 8*3600, budget = 45, viewMode = 'pt';
 let depGroups = [], res = null, view = {cx:0, cy:2000, s:0.05}, anim = {t:0, start:0, raf:0}, railStops = [];
 
