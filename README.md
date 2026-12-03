@@ -43,6 +43,8 @@ Then open http://localhost:8765. The page needs no build step: `site/data/` alre
 
 The site is hosted on Vercel and every push to `main` deploys it automatically to https://athens-transit-reach.vercel.app. `vercel.json` serves `site/` as static files, with no build step.
 
+Visits are counted with Vercel Web Analytics, switched on for the project in the Vercel dashboard. The script is in the `<head>` of both pages; it removes the query string (start, destination, map settings) before a page view is sent, and the Privacy section of `site/about.html` describes it.
+
 The social preview image `site/og.jpg` is a screenshot of the page in poster mode (`/?poster`). Re-render it with `prep/render_og.sh` while the site is served locally on port 8766.
 
 ## Rebuild the data

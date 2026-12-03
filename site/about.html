@@ -74,6 +74,16 @@ footer a{color:inherit}
 .foot p{margin:0 0 4px}.foot b{color:var(--ink)}.foot a{color:inherit;text-underline-offset:3px}.foot a:hover{color:var(--ink)}
 .foot .small{font-size:13px}
 </style>
+<meta name="referrer" content="strict-origin">
+<!-- Vercel Web Analytics: counts page views, without cookies. Only the page address is sent: the part of the link after "?" (start, destination, map settings) is removed first. -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+(() => {let last; window.va('beforeSend', e => {if (/[?&]poster\b/.test(location.search)) return null;
+  const u = new URL(e.url), page = u.origin + u.pathname;
+  if (e.type === 'pageview'){if (page === last) return null; last = page}
+  return {...e, url: page}})})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <button id="lang" class="lang" lang="el" aria-label="Ελληνικά">ΕΛ</button>
@@ -127,7 +137,8 @@ footer a{color:inherit}
   <p>The map’s routing calculations take place directly in your browser. Your interactions with the map are not transmitted to a remote server for processing.</p>
   <ul>
     <li><b>Your location.</b> If you select “Use my location”, your browser will first ask for permission. Your location is used locally to set your starting point.</li>
-    <li><b>No cookies, analytics or accounts.</b> The website only stores your language preference on your device if you use the ΕΛ/EN switch.</li>
+    <li><b>No cookies or accounts.</b> The website only stores your language preference on your device if you use the ΕΛ/EN switch.</li>
+    <li><b>Visit statistics.</b> The website counts visits with Vercel Web Analytics, which uses no cookies and does not identify you. Each page view records the page, the website you came from, the approximate area of the visit (such as the country) and the type of device and browser. The starting point, destination and map settings in a link are removed before anything is sent.</li>
     <li><b>Sharing links.</b> Shared links include the starting point and destination, rounded to approximately 100 metres, together with the selected time and map view. This information is visible to anyone who receives the link.</li>
     <li><b>Hosting.</b> The website is hosted on Vercel, which may retain standard server request logs, including IP addresses and requested pages. Fonts and map data are served directly by the website rather than external services.</li>
   </ul>
@@ -184,7 +195,8 @@ footer a{color:inherit}
   <p>Οι υπολογισμοί των διαδρομών πραγματοποιούνται απευθείας στο πρόγραμμα περιήγησής σου. Οι επιλογές που κάνεις στον χάρτη δεν αποστέλλονται σε απομακρυσμένο διακομιστή για επεξεργασία.</p>
   <ul>
     <li><b>Η τοποθεσία σου.</b> Εάν επιλέξεις «Χρήση της τοποθεσίας μου», το πρόγραμμα περιήγησης θα ζητήσει πρώτα την άδειά σου. Η τοποθεσία χρησιμοποιείται μόνο στη συσκευή σου για τον καθορισμό του σημείου εκκίνησης.</li>
-    <li><b>Χωρίς cookies, εργαλεία παρακολούθησης ή λογαριασμούς χρηστών.</b> Η μοναδική πληροφορία που αποθηκεύει η ιστοσελίδα στη συσκευή σου είναι η προτίμηση γλώσσας, εφόσον χρησιμοποιήσεις την επιλογή ΕΛ/EN.</li>
+    <li><b>Χωρίς cookies ή λογαριασμούς χρηστών.</b> Η μοναδική πληροφορία που αποθηκεύει η ιστοσελίδα στη συσκευή σου είναι η προτίμηση γλώσσας, εφόσον χρησιμοποιήσεις την επιλογή ΕΛ/EN.</li>
+    <li><b>Στατιστικά επισκεψιμότητας.</b> Η ιστοσελίδα μετρά τις επισκέψεις με το Vercel Web Analytics, το οποίο δεν χρησιμοποιεί cookies και δεν σε ταυτοποιεί. Για κάθε προβολή σελίδας καταγράφονται η σελίδα, η ιστοσελίδα από την οποία ήρθες, η κατά προσέγγιση περιοχή της επίσκεψης (π.χ. η χώρα) και ο τύπος της συσκευής και του προγράμματος περιήγησης. Το σημείο εκκίνησης, ο προορισμός και οι επιλογές του χάρτη που περιέχει ένας σύνδεσμος αφαιρούνται πριν σταλεί οτιδήποτε.</li>
     <li><b>Κοινοποίηση συνδέσμων.</b> Οι σύνδεσμοι κοινοποίησης περιλαμβάνουν το σημείο εκκίνησης και τον προορισμό με ακρίβεια περίπου 100 μέτρων, καθώς και την επιλεγμένη ώρα και προβολή του χάρτη. Οι πληροφορίες αυτές είναι ορατές σε όποιον λαμβάνει τον σύνδεσμο.</li>
     <li><b>Φιλοξενία ιστοσελίδας.</b> Η ιστοσελίδα φιλοξενείται στην πλατφόρμα Vercel, η οποία ενδέχεται να διατηρεί τυπικά αρχεία καταγραφής αιτημάτων, όπως τη διεύθυνση IP και τη σελίδα που ζητήθηκε. Οι γραμματοσειρές και τα δεδομένα του χάρτη παρέχονται από την ίδια την ιστοσελίδα και όχι από υπηρεσίες τρίτων.</li>
   </ul>

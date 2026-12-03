@@ -160,6 +160,16 @@ body.poster .legend{display:none}
   .hint{font-size:13px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .mapctl{left:12px;right:auto;bottom:calc(var(--leg,40px) + 24px)}.mapctl button{min-height:36px;font-size:13px}}
 </style>
+<meta name="referrer" content="strict-origin">
+<!-- Vercel Web Analytics: counts page views, without cookies. Only the page address is sent: the part of the link after "?" (start, destination, map settings) is removed first. -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+(() => {let last; window.va('beforeSend', e => {if (/[?&]poster\b/.test(location.search)) return null;
+  const u = new URL(e.url), page = u.origin + u.pathname;
+  if (e.type === 'pageview'){if (page === last) return null; last = page}
+  return {...e, url: page}})})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header>
