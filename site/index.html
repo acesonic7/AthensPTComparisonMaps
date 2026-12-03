@@ -396,7 +396,19 @@ const walkCost = e => (net.flag[e] & 1) ? net.len[e]/WALK : Infinity;
 function nearestNode(x, y, mask){let best=0,bd=Infinity;const xy=net.xy;for(let i=0;i<net.N;i++){if(mask&&!mask[i])continue;const dx=xy[2*i]-x,dy=xy[2*i+1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}return [best,Math.sqrt(bd)]}
 let walkMask, carMask;
 function masks(){walkMask=new Uint8Array(net.N);carMask=new Uint8Array(net.N);
-  for (let e=0;e<net.E;e++){if(net.flag[e]&1){walkMask[net.u[e]]=walkMask[net.v[e]]=1}if(net.flag[e]&6){carMask[net.u[e]]=carMask[net.v[e]]=1}}}
+  const drive = e => net.flag[e]&6 && net.cls[e]!==7;   // pedestrian streets are never driven, whatever their flags say
+  for (let e=0;e<net.E;e++){if(net.flag[e]&1){walkMask[net.u[e]]=walkMask[net.v[e]]=1}if(drive(e)){carMask[net.u[e]]=carMask[net.v[e]]=1}}
+  // a car trip starts and ends on the main road network: streets a car cannot leave or cannot get to (one-way dead ends,
+  // fragments cut off at the map edge) are left out, so the car starts from the nearest street it can really use
+  const [seed] = nearestNode(0, 0, carMask);
+  const sweep = out => {const seen=new Uint8Array(net.N), q=[seed]; seen[seed]=1;
+    for (let k=0;k<q.length;k++){const a=q[k]; for (let j=adjOff[a];j<adjOff[a+1];j++){const e=adjE[j]; if (!drive(e)) continue;
+      const fromU = net.u[e]===a, b = fromU ? net.v[e] : net.u[e];   // flag 2: car may go u→v, flag 4: v→u
+      if (seen[b] || !(net.flag[e] & (fromU===out ? 2 : 4))) continue; seen[b]=1; q.push(b)}}
+    return seen};
+  const to = sweep(true), from = sweep(false); let all=0, main=0;
+  for (let i=0;i<net.N;i++){all+=carMask[i]; main+=to[i]&from[i]}
+  if (main > all/2) for (let i=0;i<net.N;i++) carMask[i] = to[i]&from[i]}
 function routePT(){
   const [o, od] = nearestNode(origin.x, origin.y, walkMask), t0 = od/WALK;
   const walkOnly = dijkstra([[o, t0]], LIM, walkCost);

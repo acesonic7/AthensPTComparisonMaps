@@ -57,7 +57,7 @@ for u, v, k, d in G.edges(keys=True, data=True):
     car = "no" not in [str(x) for x in first(d.get("motor_vehicle", ""))]
     if key in seen:
         i = seen[key]
-        if car: eflag[i] |= 2 if eu[i] == nid[u] else 4
+        if car and ecls[i] != 7: eflag[i] |= 2 if eu[i] == nid[u] else 4   # pedestrian streets stay closed to cars in both directions
         continue
     seen[key] = len(eu)
     ui, vi = nid[u], nid[v]
