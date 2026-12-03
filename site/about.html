@@ -65,6 +65,10 @@ h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:22px 0 0;font-weight
 footer{padding:16px max(3vw,16px) 28px;font-size:13px;color:var(--mute);background:var(--panel)}
 footer a{color:inherit}
 .priv{padding:0 max(3vw,16px) 32px;max-width:calc(68ch + 2*max(3vw,16px))}.priv h2{font-size:clamp(20px,2vw,24px);margin:0 0 10px}.priv p{margin:0 0 10px}.priv ul{margin:0;padding-left:20px;display:grid;gap:8px}.priv b{font-weight:700}
+.method{scroll-margin-top:16px}.method h3{font-size:17px;margin:18px 0 6px}
+.method table{border-collapse:collapse;width:100%;max-width:520px;font-size:14px;margin:4px 0 10px}
+.method th,.method td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.method th:first-child,.method td:first-child{text-align:left;white-space:normal}.method th{font-size:13px;color:var(--mute);font-weight:600}
 @media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
 .foot{padding:18px max(3vw,16px) 26px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .foot p{margin:0 0 4px}.foot b{color:var(--ink)}.foot a{color:inherit;text-underline-offset:3px}.foot a:hover{color:var(--ink)}
@@ -83,7 +87,7 @@ footer a{color:inherit}
     <p>This interactive map explores transport accessibility: how much of the city you can reach within a given amount of time, depending on where you start, when you travel and which means of transport you use.</p>
     <p>The map aims to:</p>
     <ul class="aims">
-      <li><b>Make public transport accessibility visible.</b>Explore which parts of Athens you can reach within 15, 30 or 45 minutes using buses, trolleybuses, metro, tram and suburban rail.</li>
+      <li><b>Make public transport accessibility visible.</b>Explore which parts of Athens you can reach within 15, 30, 45 or 60 minutes using buses, trolleybuses, metro, tram and suburban rail.</li>
       <li><b>Reveal spatial inequalities.</b>Identify neighbourhoods where public transport offers limited accessibility, where walking is equally effective, or where travelling by car provides a substantial advantage. Explore how accessibility changes throughout the day and night.</li>
       <li><b>Put traffic congestion into perspective.</b>Athens’ traffic congestion is a recurring subject of public debate. Comparing door-to-door travel times, including the time spent finding a parking space, helps illustrate where public transport already offers a competitive alternative to the car and where improvements are needed.</li>
       <li><b>Encourage an open and informed discussion.</b>The source code and data-processing pipeline are openly available, allowing anyone to examine the methodology, update the analysis with new timetables or adapt it to another city.</li>
@@ -105,6 +109,19 @@ footer a{color:inherit}
     <p>The project’s source code and data-processing pipeline are available on <a href="https://github.com/acesonic7/AthensPTComparisonMaps">GitHub</a>. Feedback, corrections and contributions are welcome.</p>
   </div>
 </main>
+<section class="priv method" id="method" aria-labelledby="method-h">
+  <h2 id="method-h">How the times are calculated</h2>
+  <h3>Public transport</h3>
+  <p>Timetables are those of a working day (Tuesday) and the night after it: OASA buses and trolleys and STASY metro and tram (summer 2026 timetable), and the Hellenic Train Proastiakos (1 Dec 2026). Walking is at 4.8 km/h on OpenStreetMap streets, with a 1-minute buffer before boarding and transfers between stops up to about 350 m apart.</p>
+  <h3>Car</h3>
+  <p>There is no live traffic feed here, so driving uses a typical-weekday model: free-flow speed by road type, multiplied by a congestion factor that follows a working day (a sharp morning peak 08:00–09:00, busy again from about 15:00 to 19:00, light traffic late at night) and is stronger on arterials than on side streets. The timing and strength of congestion on main roads are fitted to a year of weekday readings from the Region of Attica’s road traffic sensors. One-way streets are respected and every junction adds a delay. Inside ~2.5 km of Syntagma travel is a further 15% slower.</p>
+  <table>
+    <tr><th>Road type</th><th>Free flow</th><th>Morning peak</th></tr>
+    <tr><td>Motorway</td><td>95 km/h</td><td>56 km/h</td></tr><tr><td>Trunk road</td><td>65 km/h</td><td>43 km/h</td></tr><tr><td>Primary</td><td>45 km/h</td><td>30 km/h</td></tr><tr><td>Secondary</td><td>38 km/h</td><td>22 km/h</td></tr><tr><td>Tertiary</td><td>32 km/h</td><td>21 km/h</td></tr><tr><td>Residential</td><td>25 km/h</td><td>19 km/h</td></tr><tr><td>Living street</td><td>12 km/h</td><td>11 km/h</td></tr>
+  </table>
+  <p class="no">With typical traffic, speeds at other hours fall between the two.</p>
+  <p>With parking on, the trip is: 2 min to reach the car, drive to a parking spot, spend time finding a space there (8 min within 2 km of Syntagma, 5 min within 4 km, 3 min within 8 km, 1 min further out), then walk to the destination. Parking a little further away and walking is allowed, and so is not taking the car at all. On the car map, faint streets are ones the car drives past; solid streets are ones you have actually arrived at.</p>
+</section>
 <section class="priv" aria-labelledby="priv-en">
   <h2 id="priv-en">Privacy</h2>
   <p>The map’s routing calculations take place directly in your browser. Your interactions with the map are not transmitted to a remote server for processing.</p>
@@ -118,7 +135,7 @@ footer a{color:inherit}
 <footer class="foot"><p><b>Ioannis Tsouros</b> · <a href="https://www.jtsouros.site/">Website</a> · <a href="https://github.com/acesonic7">GitHub</a> · <a href="https://www.linkedin.com/in/ioannis-tsouros-ba582243">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=nahTqW0AAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/acesonic7/AthensPTComparisonMaps">Source code</a></p><p class="small">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Timetables: OASA, STASY, Hellenic Train</p></footer>
 </div>
 <div data-l="el" lang="el" hidden>
-<div class="top"><div class="bar"><a class="back" href="index.html">← Πίσω στον χάρτη</a></div><h1>Πόσο μακριά μπορείς να φτάσεις σε 45 λεπτά;</h1></div>
+<div class="top"><div class="bar"><a class="back" href="index.html?lang=el">← Πίσω στον χάρτη</a></div><h1>Πόσο μακριά μπορείς να φτάσεις σε 45 λεπτά;</h1></div>
 <main class="about" aria-labelledby="why-el">
   <div>
     <h2 id="why-el">Γιατί δημιουργήθηκε αυτός ο χάρτης;</h2>
@@ -127,7 +144,7 @@ footer a{color:inherit}
     <p>Ο διαδραστικός αυτός χάρτης διερευνά την έννοια της προσβασιμότητας: σε πόσο μεγάλο μέρος της πόλης μπορούμε να φτάσουμε μέσα σε συγκεκριμένο χρόνο, ανάλογα με το σημείο εκκίνησης, την ώρα της ημέρας και το μέσο μετακίνησης που χρησιμοποιούμε.</p>
     <p>Στόχος του χάρτη είναι:</p>
     <ul class="aims">
-      <li><b>Να αποτυπώσει την προσβασιμότητα που προσφέρουν οι δημόσιες συγκοινωνίες.</b>Δες σε ποιες περιοχές της Αθήνας μπορείς να φτάσεις μέσα σε 15, 30 ή 45 λεπτά, χρησιμοποιώντας λεωφορεία, τρόλεϊ, μετρό, τραμ και προαστιακό.</li>
+      <li><b>Να αποτυπώσει την προσβασιμότητα που προσφέρουν οι δημόσιες συγκοινωνίες.</b>Δες σε ποιες περιοχές της Αθήνας μπορείς να φτάσεις μέσα σε 15, 30, 45 ή 60 λεπτά, χρησιμοποιώντας λεωφορεία, τρόλεϊ, μετρό, τραμ και προαστιακό.</li>
       <li><b>Να αναδείξει τις χωρικές ανισότητες.</b>Εντόπισε γειτονιές στις οποίες οι δημόσιες συγκοινωνίες προσφέρουν περιορισμένες δυνατότητες μετακίνησης, όπου το περπάτημα είναι εξίσου αποτελεσματικό ή όπου το αυτοκίνητο προσφέρει σημαντικό πλεονέκτημα. Δες επίσης πώς αλλάζει η προσβασιμότητα κατά τη διάρκεια της ημέρας και της νύχτας.</li>
       <li><b>Να συμβάλει στη συζήτηση για το κυκλοφοριακό πρόβλημα.</b>Η κυκλοφοριακή συμφόρηση αποτελεί ένα από τα σημαντικότερα ζητήματα της καθημερινότητας στην Αθήνα. Η σύγκριση του συνολικού χρόνου μετακίνησης από πόρτα σε πόρτα, συμπεριλαμβανομένου του χρόνου αναζήτησης θέσης στάθμευσης, μας βοηθά να κατανοήσουμε πού οι δημόσιες συγκοινωνίες αποτελούν ήδη μια ανταγωνιστική εναλλακτική στο αυτοκίνητο και πού χρειάζονται βελτιώσεις.</li>
       <li><b>Να ενισχύσει τον ανοιχτό και τεκμηριωμένο δημόσιο διάλογο.</b>Ο πηγαίος κώδικας και η διαδικασία επεξεργασίας των δεδομένων είναι ελεύθερα διαθέσιμα, ώστε οποιοσδήποτε να μπορεί να εξετάσει τη μεθοδολογία, να επικαιροποιήσει την ανάλυση με νέα δρομολόγια ή να την εφαρμόσει σε μια άλλη πόλη.</li>
@@ -149,6 +166,19 @@ footer a{color:inherit}
     <p>Ο πηγαίος κώδικας του έργου και η διαδικασία επεξεργασίας των δεδομένων είναι διαθέσιμα στο <a href="https://github.com/acesonic7/AthensPTComparisonMaps">GitHub</a>. Σχόλια, διορθώσεις, προτάσεις και συνεισφορές είναι ευπρόσδεκτα.</p>
   </div>
 </main>
+<section class="priv method" id="method-el" aria-labelledby="method-el-h">
+  <h2 id="method-el-h">Πώς υπολογίζονται οι χρόνοι</h2>
+  <h3>ΜΜΜ</h3>
+  <p>Τα δρομολόγια είναι μιας εργάσιμης ημέρας (Τρίτη) και της νύχτας που ακολουθεί: λεωφορεία και τρόλεϊ ΟΑΣΑ, μετρό και τραμ ΣΤΑΣΥ (θερινά δρομολόγια 2026) και Προαστιακός της Hellenic Train (1 Δεκ. 2026). Το περπάτημα υπολογίζεται με 4,8 χλμ./ώρα σε δρόμους του OpenStreetMap, με 1 λεπτό περιθώριο επιβίβασης και μετεπιβιβάσεις έως περίπου 350 μ. μεταξύ στάσεων.</p>
+  <h3>Αυτοκίνητο</h3>
+  <p>Δεν υπάρχουν εδώ ζωντανά δεδομένα κυκλοφορίας, οπότε η οδήγηση βασίζεται σε μοντέλο μιας τυπικής εργάσιμης: ταχύτητα ελεύθερης ροής ανά τύπο δρόμου, πολλαπλασιασμένη με συντελεστή συμφόρησης που ακολουθεί την ημέρα (έντονη πρωινή αιχμή 08:00–09:00, πάλι αυξημένη κίνηση περίπου 15:00–19:00, λίγη κίνηση αργά τη νύχτα) και είναι ισχυρότερος στις αρτηρίες απ’ ό,τι στους μικρούς δρόμους. Η χρονική κατανομή και η ένταση της συμφόρησης στους κύριους δρόμους έχουν προσαρμοστεί σε μετρήσεις ενός έτους από τους αισθητήρες κυκλοφορίας της Περιφέρειας Αττικής. Οι μονόδρομοι τηρούνται και κάθε διασταύρωση προσθέτει καθυστέρηση. Σε ακτίνα ~2,5 χλμ. από το Σύνταγμα η κίνηση είναι επιπλέον 15% πιο αργή.</p>
+  <table>
+    <tr><th>Τύπος δρόμου</th><th>Ελεύθερη ροή</th><th>Πρωινή αιχμή</th></tr>
+    <tr><td>Αυτοκινητόδρομος</td><td>95 χλμ./ώρα</td><td>56 χλμ./ώρα</td></tr><tr><td>Οδός ταχείας κυκλοφορίας</td><td>65 χλμ./ώρα</td><td>43 χλμ./ώρα</td></tr><tr><td>Κύρια αρτηρία</td><td>45 χλμ./ώρα</td><td>30 χλμ./ώρα</td></tr><tr><td>Δευτερεύουσα αρτηρία</td><td>38 χλμ./ώρα</td><td>22 χλμ./ώρα</td></tr><tr><td>Συλλεκτήρια οδός</td><td>32 χλμ./ώρα</td><td>21 χλμ./ώρα</td></tr><tr><td>Τοπική οδός</td><td>25 χλμ./ώρα</td><td>19 χλμ./ώρα</td></tr><tr><td>Δρόμος ήπιας κυκλοφορίας</td><td>12 χλμ./ώρα</td><td>11 χλμ./ώρα</td></tr>
+  </table>
+  <p class="no">Με συνήθη κίνηση, οι ταχύτητες τις υπόλοιπες ώρες βρίσκονται ανάμεσα στις δύο.</p>
+  <p>Με τη στάθμευση ενεργή, η διαδρομή είναι: 2 λεπτά ως το αυτοκίνητο, οδήγηση ως ένα σημείο στάθμευσης, χρόνος για να βρεις θέση εκεί (8 λεπτά σε ακτίνα 2 χλμ. από το Σύνταγμα, 5 λεπτά ως τα 4 χλμ., 3 λεπτά ως τα 8 χλμ., 1 λεπτό πιο μακριά) και μετά περπάτημα ως τον προορισμό. Μπορείς να παρκάρεις λίγο πιο μακριά και να περπατήσεις, ή και να μην πάρεις καθόλου το αυτοκίνητο. Στον χάρτη αυτοκινήτου, οι αχνοί δρόμοι είναι εκείνοι από όπου απλώς περνά το αυτοκίνητο· οι έντονοι είναι εκείνοι όπου έχεις πραγματικά φτάσει.</p>
+</section>
 <section class="priv" aria-labelledby="priv-el">
   <h2 id="priv-el">Προστασία προσωπικών δεδομένων</h2>
   <p>Οι υπολογισμοί των διαδρομών πραγματοποιούνται απευθείας στο πρόγραμμα περιήγησής σου. Οι επιλογές που κάνεις στον χάρτη δεν αποστέλλονται σε απομακρυσμένο διακομιστή για επεξεργασία.</p>
