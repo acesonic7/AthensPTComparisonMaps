@@ -52,7 +52,7 @@ h1{font-size:clamp(24px,2.8vw,34px);line-height:1.05;margin:0;font-weight:800;te
 .sub{color:var(--mute);margin:4px 0 0;font-size:15px}
 .corner{display:flex;align-items:center;gap:8px;flex:none}
 .why{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
-.why .ws{display:none}.why:hover{background:var(--panel)}.why:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+.why:hover{background:var(--panel)}.why:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .lang{min-height:38px;padding:0 12px;font-size:14px;flex:none}
 .ic{margin-right:6px}
@@ -97,6 +97,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--c0);outline-of
 .ramp.r60{background:linear-gradient(90deg,var(--c0),var(--c1) 37.5%,var(--c2) 75%,var(--c3))}
 .ramp.div{background:linear-gradient(90deg,#1d2bd8,#7d8ce8,#b3aca6,#f6a26b,#e8590c)}
 .ticks{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;margin-top:3px}.ticks span:last-child{text-align:right}
+.ltitle{color:var(--ink);font-weight:600;margin-bottom:3px}
+.stn{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);margin-right:6px;vertical-align:baseline}
 .legend.wide{width:min(420px,calc(100% - 32px))}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;padding:0;font-size:20px}
@@ -105,6 +107,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--c0);outline-of
 .toast[hidden]{display:none}
 .cue{position:absolute;z-index:2;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px rgb(0 0 0/.2);opacity:0;transition:opacity .4s}
 .cue.on{opacity:1}
+.cue b,.cue span{display:block}.cue span{font-weight:500}
 .cue::after{content:"";position:absolute;left:calc(50% + var(--dx,0px));top:100%;width:10px;height:10px;background:inherit;transform:translate(-50%,-50%) rotate(45deg)}
 .cue.below::after{top:0}
 .status{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
@@ -138,8 +141,29 @@ td.win{font-weight:800}
 .foot{padding:18px max(3vw,16px) 26px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .foot p{margin:0 0 4px}.foot b{color:var(--ink)}.foot a{color:inherit;text-underline-offset:3px}.foot a:hover{color:var(--ink)}
 .foot .small{font-size:13px}
+/* intro: a card over the page on the first visit, with a small live demo of the idea */
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;overflow:auto;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.intro[hidden]{display:none}
+.icard{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 44px rgb(0 0 0/.2);width:min(880px,100%);display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;padding:30px}
+.idemo canvas{width:300px;height:300px;display:block;border-radius:12px;background:var(--panel)}
+.icap{font-size:13px;line-height:1.45;color:var(--mute);margin:10px 0 0}
+.itext h2{font-size:clamp(26px,3vw,36px);line-height:1.05;font-weight:800;margin:0 56px 8px 0;text-wrap:balance}
+.ilead{color:var(--mute);margin:0 0 18px;font-size:16px}
+.isteps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.isteps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4}
+.isteps i{font-style:normal;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.igo{background:var(--ink);color:var(--bg);min-height:50px;font-size:17px;font-weight:700;padding:0 24px;border-color:var(--ink)}
+.iact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.iact .why{min-height:50px;padding:0 16px;font-size:15px}
+.ilang{position:absolute;right:18px;top:18px;min-height:38px;padding:0 12px;font-size:14px}
+.help{min-height:38px;min-width:38px;padding:0;font-size:16px;font-weight:700}
+@media(max-width:760px){.intro{place-items:start center;padding:10px}
+  .icard{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 18px 20px}
+  .idemo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;order:2}.itext{display:contents}
+  .itext h2{order:0;margin:0 64px 0 0;font-size:25px}.ilead{order:1;margin:0;font-size:15px}.isteps{order:3;margin:0;gap:10px}.isteps li{font-size:14px}
+  .iact{order:4;gap:10px}.igo{flex:1 1 auto}
+  .idemo canvas{width:132px;height:132px}.icap{margin:0}.ilang{right:14px;top:14px}}
 /* poster mode (?poster): a 1200×630 still used as the social preview image */
-body.poster header,body.poster .below,body.poster #trip,body.poster .foot,body.poster .mapctl,body.poster .zoom,body.poster .clock{display:none}
+body.poster .intro,body.poster header,body.poster .below,body.poster #trip,body.poster .foot,body.poster .mapctl,body.poster .zoom,body.poster .clock{display:none}
 body.poster .maps{border:0}body.poster .pane{height:100vh;min-height:0}
 .pcard{position:absolute;left:44px;top:44px;width:430px;z-index:3;background:var(--bg);padding:26px 28px 24px;border-radius:16px;box-shadow:0 2px 18px rgb(0 0 0/.12)}
 .pcard h1{font-size:46px;line-height:1.02;margin:0 0 12px}
@@ -149,15 +173,17 @@ body.poster .maps{border:0}body.poster .pane{height:100vh;min-height:0}
 body.poster .legend{display:none}
 @media(max-width:900px){.maps.two{grid-template-columns:minmax(0,1fr)}.maps.two .pane{height:52vh;min-height:340px}.maps.two .pane+.pane{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.below{grid-template-columns:minmax(0,1fr)}.legend{width:calc(100% - 32px)}
-  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{display:none}.why .wl{display:none}.why .ws{display:inline}
+  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{display:none}.corner .why{display:none}
   .top,.opts{gap:8px 10px}
   .seg.big,.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
   .seg.big button,.presets button{white-space:nowrap;flex:none}
+  /* a row that scrolls sideways fades at the edge that has more buttons behind it */
+  .seg.fr{mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}.seg.fl{mask-image:linear-gradient(90deg,transparent,#000 48px)}.seg.fl.fr{mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
   .seg.big button{font-size:14px;padding:0 12px;min-height:42px}
   .row{gap:8px}.row .lab,.row .t{display:none}.row .ic{margin:0}.row button,.opts select{min-height:38px;font-size:14px;padding:0 9px}.row>button,.row .seg button{min-width:40px}.row .u{display:none}.row .unit{display:inline;margin-left:-2px}
   .presets button{min-height:36px;font-size:13px;padding:0 10px}
   .opts label{gap:6px}
-  .hint{font-size:13px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hint{font-size:13px;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .mapctl{left:12px;right:auto;bottom:calc(var(--leg,40px) + 24px)}.mapctl button{min-height:36px;font-size:13px}}
 </style>
 <meta name="referrer" content="strict-origin">
@@ -178,11 +204,11 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       <h1 id="title" data-i="title">How far can you reach in 45 minutes?</h1>
       <p class="sub"><span class="desc" data-i="desc">From any point in Athens, by public transport or by car, at any time of a working day. Click the map to move the start.</span></p>
     </div>
-    <div class="corner"><a href="about.html" class="why"><span class="wl" data-i="why">Why this map →</span><span class="ws" data-i="why.s">About</span></a><button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button></div>
+    <div class="corner"><a href="about.html" class="why"><span data-i="why">Why this map →</span></a><button id="help" class="ghost help" data-ia="help.a" aria-label="How to read this map">?</button><button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button></div>
   </div>
   <div class="top">
   <div class="seg big" role="group" aria-label="Map view" data-ia="ga.view">
-    <button data-v="pt" aria-pressed="true" data-i="v.pt" data-hint="Travel time to every street on foot plus bus, trolley, metro, tram and suburban rail, using real timetables.">Public transport</button><button data-v="car" data-i="v.car" data-hint="Travel time by car in modelled traffic. Faint streets: the car drives past. Solid: you have parked and walked there.">Car</button><button data-v="both" data-i="v.both" data-hint="Public transport and car maps next to each other. Pan and zoom move both.">Side by side</button><button data-v="diff" data-i="v.diff" data-hint="Blue streets: public transport gets there first. Orange: the car does. Grey: about the same.">Which is faster</button><button data-v="mode" data-i="v.mode" data-hint="Public transport only: each street coloured by the bus, trolley, metro, tram or train you spend longest on to reach it.">Public transport by mode</button>
+    <button data-v="pt" aria-pressed="true" data-i="v.pt" data-hint="Travel time to every street on foot plus bus, trolley, metro, tram and suburban rail, using real timetables.">Public transport</button><button data-v="car" data-i="v.car" data-hint="Travel time by car in modelled traffic, including finding a parking space and walking to the door. Faint streets: you only drive past. Solid: you can park and walk there.">Car</button><button data-v="both" data-i="v.both" data-hint="Public transport and car maps next to each other. Pan and zoom move both.">Side by side</button><button data-v="diff" data-i="v.diff" data-hint="Blue streets: public transport gets there first. Orange: the car does. Grey: about the same.">Which is faster</button><button data-v="mode" data-i="v.mode" data-hint="Public transport only: each street coloured by the bus, trolley, metro, tram or train you spend longest on to reach it.">Public transport by mode</button>
   </div>
   <div class="row">
     <span class="lab" data-i="upto">Show up to</span>
@@ -222,6 +248,22 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   </div>
 </section>
 <footer class="foot"><p data-i="foot1"><b>Ioannis Tsouros</b> · <a href="https://www.jtsouros.site/">Website</a> · <a href="https://github.com/acesonic7">GitHub</a> · <a href="https://www.linkedin.com/in/ioannis-tsouros-ba582243">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=nahTqW0AAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/acesonic7/AthensPTComparisonMaps">Source code</a> · <a href="about.html">About this map</a></p><p class="small" data-i="foot2">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Timetables: OASA, STASY, Hellenic Train</p></footer>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+  <div class="icard">
+    <button class="ghost ilang" id="introLang"></button>
+    <div class="idemo"><canvas id="introC" aria-hidden="true"></canvas><p class="icap" data-i="in.cap">Each street takes the colour of the minute you could get there. Along the metro line the colour jumps ahead: that is public transport at work.</p></div>
+    <div class="itext">
+      <h2 id="introT" data-i="in.t">Athens, minute by minute</h2>
+      <p class="ilead" data-i="in.lead">How far can you get from one spot in 45 minutes: by bus, metro, tram and train, or by car?</p>
+      <ol class="isteps">
+        <li><i style="background:var(--c0)">1</i><span data-i="in.s1"><b>Pick a start.</b> The ringed dot is where you set off. Click or tap anywhere on the map to move it.</span></li>
+        <li><i style="background:var(--c1)">2</i><span data-i="in.s2"><b>Watch the minutes.</b> Streets light up in the order you could reach them: blue first, then magenta, orange at 45 minutes.</span></li>
+        <li><i style="background:var(--c2)">3</i><span data-i="in.s3"><b>Compare.</b> Switch to Car (parking included) or “Which is faster” to see where public transport wins, and change the time of day.</span></li>
+      </ol>
+      <div class="iact"><button class="igo" id="introGo" data-i="in.go">Show me the map</button><a href="about.html" class="why" id="introWhy"><span data-i="why">Why this map →</span></a></div>
+    </div>
+  </div>
+</div>
 <script>
 {
 const WALK = 1.33, BOARD = 60, SIM_MIN_MS = 190;
@@ -235,10 +277,10 @@ let LANG = ['el','en'].includes(qLang) ? qLang : (localStorage.getItem('lang') =
 const EL_STATIC = {
   'title':'Πόσο μακριά μπορείς να φτάσεις σε 45 λεπτά;',
   'desc':'Από οποιοδήποτε σημείο της Αθήνας, με ΜΜΜ ή με αυτοκίνητο, οποιαδήποτε ώρα μιας εργάσιμης. Πάτα στον χάρτη για να αλλάξεις αφετηρία. ',
-  'why':'Γιατί αυτός ο χάρτης →', 'why.s':'Σχετικά',
+  'why':'Γιατί αυτός ο χάρτης →',
   'ga.view':'Προβολή χάρτη', 'ga.budget':'Χρονικό όριο', 'ga.presets':'Γρήγορες ώρες αναχώρησης', 'ga.click':'Τι κάνει ένα κλικ στον χάρτη',
   'v.pt':'ΜΜΜ', 'v.pt.h':'Χρόνος διαδρομής ως κάθε δρόμο, με τα πόδια και με λεωφορείο, τρόλεϊ, μετρό, τραμ και Προαστιακό, με βάση τα πραγματικά δρομολόγια.',
-  'v.car':'Αυτοκίνητο', 'v.car.h':'Χρόνος διαδρομής με αυτοκίνητο, με μοντέλο κυκλοφορίας. Αχνοί δρόμοι: το αυτοκίνητο απλώς περνά. Έντονοι: έχεις παρκάρει και έφτασες με τα πόδια.',
+  'v.car':'Αυτοκίνητο', 'v.car.h':'Χρόνος διαδρομής με αυτοκίνητο, με μοντέλο κυκλοφορίας, μαζί με την αναζήτηση θέσης στάθμευσης και το περπάτημα ως την πόρτα. Αχνοί δρόμοι: απλώς περνάς οδηγώντας. Έντονοι: μπορείς να παρκάρεις και να φτάσεις με τα πόδια.',
   'v.both':'Δίπλα δίπλα', 'v.both.h':'Οι χάρτες ΜΜΜ και αυτοκινήτου δίπλα δίπλα. Η μετακίνηση και το ζουμ ισχύουν και για τους δύο.',
   'v.diff':'Τι είναι πιο γρήγορο', 'v.diff.h':'Μπλε δρόμοι: τα ΜΜΜ φτάνουν πρώτα. Πορτοκαλί: το αυτοκίνητο. Γκρι: περίπου το ίδιο.',
   'v.mode':'ΜΜΜ ανά μέσο', 'v.mode.h':'Μόνο ΜΜΜ: κάθε δρόμος χρωματίζεται με το λεωφορείο, τρόλεϊ, μετρό, τραμ ή τρένο όπου περνάς τον περισσότερο χρόνο για να φτάσεις εκεί.',
@@ -256,6 +298,14 @@ const EL_STATIC = {
   'park':'Στάθμευση', 'park.h':'Με αναζήτηση: βρίσκεις θέση κοντά στον προορισμό και περπατάς ως την πόρτα. Χωρίς: το αυτοκίνητο σταματά ακριβώς στον προορισμό.',
   'pk.1':'Με αναζήτηση + περπάτημα', 'pk.0':'Χωρίς (πόρτα-πόρτα)',
   'loading':'Φόρτωση δρόμων και δρομολογίων…',
+  'help.a':'Πώς διαβάζεται ο χάρτης',
+  'in.t':'Η Αθήνα, λεπτό προς λεπτό',
+  'in.lead':'Πόσο μακριά φτάνεις από ένα σημείο σε 45 λεπτά: με λεωφορείο, μετρό, τραμ και τρένο, ή με αυτοκίνητο;',
+  'in.s1':'<b>Διάλεξε αφετηρία.</b> Η κουκκίδα με τον δακτύλιο είναι το σημείο εκκίνησης. Πάτα οπουδήποτε στον χάρτη για να τη μετακινήσεις.',
+  'in.s2':'<b>Δες τα λεπτά να περνούν.</b> Οι δρόμοι φωτίζονται με τη σειρά που μπορείς να φτάσεις εκεί: πρώτα μπλε, μετά ματζέντα, πορτοκαλί στα 45 λεπτά.',
+  'in.s3':'<b>Σύγκρινε.</b> Γύρνα σε Αυτοκίνητο (μαζί με στάθμευση) ή «Τι είναι πιο γρήγορο» για να δεις πού κερδίζουν τα ΜΜΜ, και άλλαξε ώρα της μέρας.',
+  'in.cap':'Κάθε δρόμος παίρνει το χρώμα του λεπτού που μπορείς να φτάσεις εκεί. Κατά μήκος του μετρό το χρώμα πηδάει μπροστά: αυτή είναι η δουλειά των ΜΜΜ.',
+  'in.go':'Δείξε μου τον χάρτη',
   'c.start':'Το κλικ ορίζει αφετηρία', 'c.start.h':'Πάτα στον χάρτη για να μετακινήσεις την αφετηρία.',
   'c.trip':'Το κλικ δείχνει διαδρομή', 'c.trip.h':'Πάτα στον χάρτη για να συγκρίνεις βήμα βήμα τις δύο διαδρομές ως εκείνο το σημείο.',
   'area.h':'Έκταση που φτάνεις',
@@ -272,12 +322,47 @@ const PLACE_EL = {'Syntagma':['Σύνταγμα','κοντά στο Σύνταγ
   'Nea Smyrni':['Νέα Σμύρνη','κοντά στη Νέα Σμύρνη'],'Exarchia':['Εξάρχεια','κοντά στα Εξάρχεια'],'Kypseli':['Κυψέλη','κοντά στην Κυψέλη'],'Ilioupoli':['Ηλιούπολη','κοντά στην Ηλιούπολη'],
   'Faliro':['Φάληρο','κοντά στο Φάληρο'],'Aigaleo':['Αιγάλεω','κοντά στο Αιγάλεω'],'Agia Paraskevi':['Αγία Παρασκευή','κοντά στην Αγία Παρασκευή']};
 const placeName = m => LANG==='el' && PLACE_EL[m.name] ? PLACE_EL[m.name][0] : m.name;
+// more neighbourhoods, only for naming the start: English, Greek, Greek "at" phrase (after "κοντά"), latitude, longitude,
+// and the Greek form after "με αφετηρία" where it is not simply the "at" phrase without its σ- ("στου Ζωγράφου" → "το Ζωγράφου")
+const NBHD = [['Plaka','Πλάκα','στην Πλάκα',37.972,23.730],['Kolonaki','Κολωνάκι','στο Κολωνάκι',37.978,23.742],['Koukaki','Κουκάκι','στο Κουκάκι',37.965,23.723],
+  ['Thiseio','Θησείο','στο Θησείο',37.976,23.720],['Gazi','Γκάζι','στο Γκάζι',37.978,23.713],['Metaxourgeio','Μεταξουργείο','στο Μεταξουργείο',37.986,23.721],
+  ['Petralona','Πετράλωνα','στα Πετράλωνα',37.968,23.709],['Pangrati','Παγκράτι','στο Παγκράτι',37.967,23.747],['Neos Kosmos','Νέος Κόσμος','στον Νέο Κόσμο',37.957,23.728],
+  ['Ampelokipoi','Αμπελόκηποι','στους Αμπελόκηπους',37.987,23.757],['Gyzi','Γκύζη','στου Γκύζη',37.991,23.744,'το Γκύζη'],['Patisia','Πατήσια','στα Πατήσια',38.013,23.732],
+  ['Kolonos','Κολωνός','στον Κολωνό',37.995,23.713],['Sepolia','Σεπόλια','στα Σεπόλια',38.003,23.714],['Zografou','Ζωγράφου','στου Ζωγράφου',37.976,23.770,'το Ζωγράφου'],
+  ['Kaisariani','Καισαριανή','στην Καισαριανή',37.962,23.763],['Vyronas','Βύρωνας','στον Βύρωνα',37.957,23.755],['Dafni','Δάφνη','στη Δάφνη',37.949,23.737],
+  ['Agios Dimitrios','Άγιος Δημήτριος','στον Άγιο Δημήτριο',37.933,23.733],['Palaio Faliro','Παλαιό Φάληρο','στο Παλαιό Φάληρο',37.928,23.697],
+  ['Alimos','Άλιμος','στον Άλιμο',37.912,23.725],['Elliniko','Ελληνικό','στο Ελληνικό',37.893,23.747],['Argyroupoli','Αργυρούπολη','στην Αργυρούπολη',37.904,23.753],
+  ['Voula','Βούλα','στη Βούλα',37.843,23.776],['Vari','Βάρη','στη Βάρη',37.835,23.803],['Moschato','Μοσχάτο','στο Μοσχάτο',37.955,23.680],
+  ['Tavros','Ταύρος','στον Ταύρο',37.962,23.697],['Agios Ioannis Rentis','Άγιος Ιωάννης Ρέντης','στον Άγιο Ιωάννη Ρέντη',37.961,23.666],
+  ['Nikaia','Νίκαια','στη Νίκαια',37.966,23.646],['Korydallos','Κορυδαλλός','στον Κορυδαλλό',37.983,23.649],['Keratsini','Κερατσίνι','στο Κερατσίνι',37.962,23.618],
+  ['Perama','Πέραμα','στο Πέραμα',37.966,23.566],['Agia Varvara','Αγία Βαρβάρα','στην Αγία Βαρβάρα',37.990,23.660],['Chaidari','Χαϊδάρι','στο Χαϊδάρι',38.012,23.666],
+  ['Petroupoli','Πετρούπολη','στην Πετρούπολη',38.041,23.684],['Ilion','Ίλιον','στο Ίλιον',38.034,23.700],['Agioi Anargyroi','Άγιοι Ανάργυροι','στους Αγίους Αναργύρους',38.027,23.718],
+  ['Ano Liosia','Άνω Λιόσια','στα Άνω Λιόσια',38.082,23.697],['Acharnes','Αχαρνές','στις Αχαρνές',38.083,23.735],
+  ['Nea Filadelfeia','Νέα Φιλαδέλφεια','στη Νέα Φιλαδέλφεια',38.035,23.737],['Nea Ionia','Νέα Ιωνία','στη Νέα Ιωνία',38.036,23.757],['Galatsi','Γαλάτσι','στο Γαλάτσι',38.017,23.754],
+  ['Irakleio','Ηράκλειο','στο Ηράκλειο',38.054,23.767],['Metamorfosi','Μεταμόρφωση','στη Μεταμόρφωση',38.063,23.758],['Psychiko','Ψυχικό','στο Ψυχικό',38.012,23.772],
+  ['Filothei','Φιλοθέη','στη Φιλοθέη',38.022,23.783],['Papagou','Παπάγου','στου Παπάγου',37.989,23.795,'το Παπάγου'],['Cholargos','Χολαργός','στον Χολαργό',38.001,23.799],
+  ['Vrilissia','Βριλήσσια','στα Βριλήσσια',38.036,23.831],['Melissia','Μελίσσια','στα Μελίσσια',38.051,23.834],['Pefki','Πεύκη','στην Πεύκη',38.062,23.790],
+  ['Nea Erythraia','Νέα Ερυθραία','στη Νέα Ερυθραία',38.094,23.818],['Gerakas','Γέρακας','στον Γέρακα',38.024,23.854],['Glyka Nera','Γλυκά Νερά','στα Γλυκά Νερά',37.993,23.847],
+  ['Pallini','Παλλήνη','στην Παλλήνη',38.001,23.879],['Peania','Παιανία','στην Παιανία',37.955,23.853]];
+let GAZ = [];   // the marked places, then the neighbourhoods, in map metres; built once meta.json has loaded
+function buildGaz(){const at = p => ({x:(p[4]-meta.lon0)*meta.mPerDegLon, y:(p[3]-meta.lat0)*meta.mPerDegLat});
+  GAZ = meta.marks.map(m => {const g = PLACE_EL[m.name] || [m.name, 'κοντά σε ' + m.name], s = g[1].replace(/^κοντά /, '');
+    return {en:m.name, el:g[0], at:s, the:s.replace(/^σ/, ''), x:m.x, y:m.y}})
+    .concat(NBHD.map(p => {const xy = at(p); return {en:p[0], el:p[1], at:p[2], the:p[5] || p[2].replace(/^σ/, ''), ...xy}}))}
 const plural = (n, one, many) => n===1 ? one : many;
 const D = {
   en:{day:'Day', night:'Night (after midnight)', 'pane.pt':'Public transport', 'pane.car':'Car', 'pane.diff':'Which is faster', 'pane.mode':'Public transport · main vehicle used',
     'leg.mode':'Public transport: vehicle you spend longest on', 'leg.fpt':'Public transport 10+ min faster', 'leg.same':'same', 'leg.fcar':'Car 10+ min faster', 'leg.min':m=>`${m} min`,
-    'leg.park':'Faint: car driving past · Solid: parked and arrived', modes:['Bus','Trolley','Metro','Tram','Suburban rail','Walk only'],
-    clk:m=>`${m} min`, clk2:(a,d,f)=>`${a} · left ${d} from ${f}`, near:n=>'near '+n, pin:'your pin',
+    'leg.park':'Faint: streets you only drive past · Solid: you can park and walk there', 'leg.time':'Travel time', 'leg.stn':'Station you can reach · dashed: rail and tram lines',
+    'pane.carP':'Car · incl. parking + walk', 'pane.carD':'Car · door to door', modes:['Bus','Trolley','Metro','Tram','Suburban rail','Walk only'],
+    clk:m=>`${m} min`, clk2:(a,d,f)=>`of travel from ${f}, leaving ${d}`, near:n=>'near '+n, pin:'your pin',
+    startLbl:f=>f ? `Start: ${f}` : 'Start', cueClick2:'Click anywhere on the map to move it', cueTap2:'Tap anywhere on the map to move it',
+    capTr:{typ:'usual', free:'free-flowing', heavy:'heavy'},
+    'cap.pt':(f,d)=>`Each street is coloured by how long it takes to reach from ${f} by public transport, leaving at ${d}.`,
+    'cap.car':(f,d,t,pk)=>`Each street is coloured by how long it takes to reach from ${f} by car, leaving at ${d} in ${t} traffic, ` + (pk ? 'including parking and the walk.' : 'door to door, with no time to park.'),
+    'cap.both':(f,d,t,pk)=>`Public transport and car side by side, from ${f}, leaving at ${d}. ` + (pk ? 'Car times include parking and the walk.' : 'Car times are door to door, with no time to park.'),
+    'cap.diff':(f,d,t,pk)=>`Which gets you to each street first from ${f}, leaving at ${d}: blue public transport, orange car ` + (pk ? '(with parking)' : '(door to door)') + ', grey about the same.',
+    'cap.mode':(f,d)=>`Each street is coloured by the vehicle you spend longest on to reach it from ${f}, leaving at ${d}.`,
     reachPt:(p,c,w,b)=>`${p} within ${b} min <i>· car ${c} · walk ${w}</i>`, reachCar:(p,c,b)=>`${c} within ${b} min <i>· public transport ${p}</i>`, reachDiff:(p,c,b)=>`Within ${b} min: public transport ${p} <i>· car ${c}</i>`,
     'trip.pt':'By public transport', 'trip.car':'By car', over45:m=>`Over ${m} min`, noReach:m=>`Not reachable within ${m} minutes from this start.`, arrive:t=>`arrive ${t}`,
     walkCar:m=>`Walk ${m} m to the car`, walkStop:(m,s)=>`Walk ${m} m to ${s}`, walkDest:m=>`Walk ${m} m to the destination`, quicker:'Quicker on foot than by car',
@@ -292,8 +377,16 @@ const D = {
     locOut:'You seem to be outside the area this map covers, so the start has not moved.', locNo:'This browser cannot share its location.'},
   el:{day:'Ημέρα', night:'Νύχτα (μετά τα μεσάνυχτα)', 'pane.pt':'ΜΜΜ', 'pane.car':'Αυτοκίνητο', 'pane.diff':'Τι είναι πιο γρήγορο', 'pane.mode':'ΜΜΜ · κύριο μέσο',
     'leg.mode':'ΜΜΜ: το μέσο όπου περνάς τον περισσότερο χρόνο', 'leg.fpt':'ΜΜΜ 10+ λεπτά πιο γρήγορα', 'leg.same':'ίδιο', 'leg.fcar':'Αυτοκίνητο 10+ λεπτά πιο γρήγορα', 'leg.min':m=>`${m} λεπ.`,
-    'leg.park':'Αχνό: το αυτοκίνητο περνά · Έντονο: πάρκαρες και έφτασες', modes:['Λεωφορείο','Τρόλεϊ','Μετρό','Τραμ','Προαστιακός','Μόνο με τα πόδια'],
-    clk:m=>`${m} λεπτά`, clk2:(a,d,f)=>`${a} · αναχώρηση ${d} · αφετηρία: ${f}`, near:null, pin:'σημείο στον χάρτη',
+    'leg.park':'Αχνό: δρόμοι που απλώς περνάς οδηγώντας · Έντονο: μπορείς να παρκάρεις και να φτάσεις με τα πόδια', 'leg.time':'Χρόνος διαδρομής', 'leg.stn':'Σταθμός που φτάνεις · διακεκομμένες: μετρό, τραμ, τρένο',
+    'pane.carP':'Αυτοκίνητο · με στάθμευση + περπάτημα', 'pane.carD':'Αυτοκίνητο · πόρτα-πόρτα', modes:['Λεωφορείο','Τρόλεϊ','Μετρό','Τραμ','Προαστιακός','Μόνο με τα πόδια'],
+    clk:m=>`${m} λεπτά`, clk2:(a,d,f)=>`διαδρομής · αφετηρία: ${f} · αναχώρηση ${d}`, near:null, pin:'σημείο στον χάρτη',
+    startLbl:f=>f ? `Αφετηρία: ${f}` : 'Αφετηρία', cueClick2:'Πάτα οπουδήποτε στον χάρτη για να την αλλάξεις', cueTap2:'Πάτα οπουδήποτε στον χάρτη για να την αλλάξεις',
+    capTr:{typ:'με τη συνήθη κίνηση', free:'χωρίς κίνηση', heavy:'με βαριά κίνηση'},
+    'cap.pt':(f,d)=>`Χρόνος για να φτάσεις σε κάθε δρόμο με ΜΜΜ, με αφετηρία ${f} και αναχώρηση ${d}.`,
+    'cap.car':(f,d,t,pk)=>`Χρόνος για να φτάσεις σε κάθε δρόμο με αυτοκίνητο, με αφετηρία ${f} και αναχώρηση ${d}, ${t}, ` + (pk ? 'μαζί με στάθμευση και περπάτημα.' : 'πόρτα-πόρτα, χωρίς στάθμευση.'),
+    'cap.both':(f,d,t,pk)=>`ΜΜΜ και αυτοκίνητο δίπλα δίπλα, με αφετηρία ${f} και αναχώρηση ${d}. ` + (pk ? 'Το αυτοκίνητο περιλαμβάνει στάθμευση και περπάτημα.' : 'Το αυτοκίνητο είναι πόρτα-πόρτα, χωρίς στάθμευση.'),
+    'cap.diff':(f,d,t,pk)=>`Τι σε πηγαίνει πρώτο σε κάθε δρόμο, με αφετηρία ${f} και αναχώρηση ${d}: μπλε τα ΜΜΜ, πορτοκαλί το αυτοκίνητο ` + (pk ? '(με στάθμευση)' : '(πόρτα-πόρτα)') + ', γκρι περίπου το ίδιο.',
+    'cap.mode':(f,d)=>`Το μέσο όπου περνάς τον περισσότερο χρόνο για να φτάσεις σε κάθε δρόμο, με αφετηρία ${f} και αναχώρηση ${d}.`,
     reachPt:(p,c,w,b)=>`${p} σε ${b} λεπτά <i>· αυτοκίνητο ${c} · με τα πόδια ${w}</i>`, reachCar:(p,c,b)=>`${c} σε ${b} λεπτά <i>· ΜΜΜ ${p}</i>`, reachDiff:(p,c,b)=>`Σε ${b} λεπτά: ΜΜΜ ${p} <i>· αυτοκίνητο ${c}</i>`,
     'trip.pt':'Με ΜΜΜ', 'trip.car':'Με αυτοκίνητο', over45:m=>`Πάνω από ${m} λεπτά`, noReach:m=>`Δεν φτάνεις εκεί σε ${m} λεπτά από αυτή την αφετηρία.`, arrive:t=>`άφιξη ${t}`,
     walkCar:m=>`Περπάτημα ${m} μ. ως το αυτοκίνητο`, walkStop:(m,s)=>`Περπάτημα ${m} μ. ως ${s}`, walkDest:m=>`Περπάτημα ${m} μ. ως τον προορισμό`, quicker:'Πιο γρήγορα με τα πόδια παρά με αυτοκίνητο',
@@ -317,6 +410,7 @@ function applyStatic(){
   document.querySelectorAll('[data-ia]').forEach(el => {const k = el.dataset.ia; if (!(k in EN_STATIC)) EN_STATIC[k] = el.getAttribute('aria-label'); el.setAttribute('aria-label', pick(k))});
   document.querySelectorAll('a[href^="about.html"]').forEach(a => {const h = a.dataset.h, el = LANG==='el';
     a.setAttribute('href', 'about.html' + (el ? '?lang=el' : '') + (h ? '#' + h + (el ? '-el' : '') : ''))});
+  const q = document.getElementById('help'); q.title = q.getAttribute('aria-label');
   document.documentElement.lang = LANG; document.title = tr('docTitle');
   const b = document.getElementById('lang'); b.textContent = LANG==='el' ? 'EN' : 'ΕΛ'; b.lang = LANG==='el' ? 'en' : 'el'; b.setAttribute('aria-label', LANG==='el' ? 'English' : 'Ελληνικά');
 }
@@ -336,7 +430,7 @@ let depGroups = [], res = null, view = {cx:0, cy:2000, s:0.05}, anim = {t:0, sta
 async function load(){
   const bin = u => fetch(u).then(r=>r.json()).then(b=>Uint8Array.from(atob(b), c=>c.charCodeAt(0)).buffer);
   const [nb, pb, mj] = await Promise.all([bin('data/net.b64.json'), bin('data/pt.b64.json'), fetch('data/meta.json').then(r=>r.json())]);
-  meta = mj;
+  meta = mj; buildGaz(); origin.pin = pinOf(origin);
   let h = new Uint32Array(nb, 0, 3), o = 12; const [N, E, P] = h;
   net = {N, E, xy:new Float32Array(nb, o, 2*N)}; o += 8*N;
   net.u = new Uint32Array(nb, o, E); o += 4*E; net.v = new Uint32Array(nb, o, E); o += 4*E;
@@ -479,8 +573,9 @@ class Pane {
   constructor(kind){
     this.kind = kind; this.el = document.createElement('div'); this.el.className = 'pane';
     const legend = kind==='mode' ? `<div class="chips">${MODES.map(([,c],i)=>`<span><span class="dot" style="background:${c}"></span>${tr('modes')[i]}</span>`).join('')}</div><div class="lnote">${tr('leg.mode')}</div>`
-      : `<div class="ramp ${kind==='diff'?'div':''}"></div><div class="ticks">${kind==='diff'?`<span>${tr('leg.fpt')}</span><span>${tr('leg.same')}</span><span>${tr('leg.fcar')}</span>`:''}</div>`
-        + (kind==='car' ? `<div class="lnote" data-park>${tr('leg.park')}</div>` : '');
+      : (kind==='diff' ? '' : `<div class="ltitle">${tr('leg.time')}</div>`) + `<div class="ramp ${kind==='diff'?'div':''}"></div><div class="ticks">${kind==='diff'?`<span>${tr('leg.fpt')}</span><span>${tr('leg.same')}</span><span>${tr('leg.fcar')}</span>`:''}</div>`
+        + (kind==='car' ? `<div class="lnote" data-park>${tr('leg.park')}</div>` : '')
+        + (kind==='pt' ? `<div class="lnote"><span class="stn"></span>${tr('leg.stn')}</div>` : '');
     this.el.innerHTML = `<canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas><div class="clock"><em></em><b>0 min</b><span></span><span class="reach"></span></div><div class="legend${kind==='diff'?' wide':''}">${legend}</div>`;
     [this.base, this.ghost, this.done, this.front] = [...this.el.querySelectorAll('canvas')].map(c => ({c, x:c.getContext('2d')}));
     this.el.querySelector('em').textContent = tr('pane.' + kind);
@@ -505,6 +600,15 @@ class Pane {
     if (fu > 0) part(P, fu); if (fv > 0) part(P.slice().reverse(), fv);
   }
   lw(){return Math.max(0.6, Math.min(3, view.s*14))}
+  // "Start: Syntagma" beside the pin: right, left, below or above it, whichever first stays on the map and clear of the clock, legend and buttons
+  pinLabel(c){c.font='700 13px Commissioner,system-ui'; c.textAlign='left'; const t=tr('startLbl', origin.pin.g<0 ? '' : originLabel()), w=c.measureText(t).width;
+    const px=this.X(origin.x), py=this.Y(origin.y), ov=this.ov||[];
+    const at = (x, y) => ({t, x, y, box:[x-3, y-14, x+w+3, y+5]});
+    const tries = [at(px+12, py+4), at(px-12-w, py+4), at(px-w/2, py+24), at(px-w/2, py-14)];
+    // score: how much of the label is hidden (off the map or under an overlay); the first with the least wins
+    const hidden = ({box:b}) => {const out = (b[2]-b[0])*(b[3]-b[1]) - Math.max(0, Math.min(b[2],this.W)-Math.max(b[0],0))*Math.max(0, Math.min(b[3],this.H)-Math.max(b[1],0));
+      return out + ov.reduce((s,o)=>s + Math.max(0, Math.min(b[2],o[2])-Math.max(b[0],o[0]))*Math.max(0, Math.min(b[3],o[3])-Math.max(b[1],o[1])), 0)};
+    return tries.reduce((best, L) => hidden(L) < hidden(best) ? L : best)}
   drawBase(){const c=this.base.x, W=this.W, H=this.H; c.clearRect(0,0,W,H); c.lineCap='round';
     c.strokeStyle=css('--street'); c.lineWidth=Math.max(0.5,this.lw()*0.6); c.beginPath();
     for (let e=0;e<net.E;e++){const u=net.u[e], x=this.X(net.xy[2*u]), y=this.Y(net.xy[2*u+1]); if (x<-80||y<-80||x>W+80||y>H+80) continue; this.trace(c,e,1,1)}
@@ -515,6 +619,7 @@ class Pane {
     // a name is left out where it would sit under the clock, legend or buttons, or on top of another name
     const r0=this.el.getBoundingClientRect(), taken=[...this.el.querySelectorAll('.clock,.legend,.zoom'), document.querySelector('.mapctl')]
       .map(el=>el.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-r0.left-4, r.top-r0.top-4, r.right-r0.left+4, r.bottom-r0.top+4]);
+    this.ov = taken.slice(); taken.push(this.pinLabel(c).box); c.font='600 12px Commissioner,system-ui'; c.textAlign='center';
     for (const m of meta.marks){const n=placeName(m), x=this.X(m.x), y=this.Y(m.y)-8, w=c.measureText(n).width/2+3, b=[x-w, y-13, x+w, y+4];
       if (taken.some(t=>b[0]<t[2]&&b[2]>t[0]&&b[1]<t[3]&&b[3]>t[1])) continue;
       taken.push(b); c.fillText(n, x, y)}
@@ -536,6 +641,7 @@ class Pane {
     const x=this.X(dest.x), y=this.Y(dest.y); f.fillStyle=css('--ink'); f.fillRect(x-6,y-6,12,12); f.fillStyle=css('--bg'); f.fillRect(x-2.5,y-2.5,5,5);
   }
   reset(){this.ptr=0; this.gptr=0; this.active=[]; this.done.x.clearRect(0,0,this.W,this.H); this.ghost.x.clearRect(0,0,this.W,this.H)
+    if (this.kind==='car') this.el.querySelector('em').textContent = tr($('park').value==='1' ? 'pane.carP' : 'pane.carD');
     const n=this.el.querySelector('[data-park]'); if (n) n.hidden = !(this.d && this.d.ghost)}
   stroke(c, list, sec){const d=this.d, groups=Array.from({length:d.pal.length},()=>[]);
     for (const e of list) groups[d.bucket(e)].push(e);
@@ -558,6 +664,7 @@ class Pane {
       for (const s of railStops) if (E.T[pt.node[s]] <= lim){f.beginPath(); f.arc(this.X(pt.xy[2*s]),this.Y(pt.xy[2*s+1]),2.6,0,7); f.fill(); f.stroke()}}
     if (trip) this.drawTrip(f);
     const x=this.X(origin.x), y=this.Y(origin.y); f.fillStyle=css('--ink'); f.beginPath(); f.arc(x,y,7,0,7); f.fill(); f.fillStyle=css('--bg'); f.beginPath(); f.arc(x,y,3,0,7); f.fill();
+    if (!POSTER && !(cue && this===panes[0])){const L=this.pinLabel(f); f.lineJoin='round'; f.lineWidth=4; f.strokeStyle=css('--bg'); f.strokeText(L.t, L.x, L.y); f.fillStyle=css('--ink'); f.fillText(L.t, L.x, L.y)}
     this.clk.textContent = tr('clk', Math.floor(lim/60)); this.clk2.textContent = tr('clk2', hm(dep + lim), hm(dep), originLabel());
     this.reach.innerHTML = reachLine(this.kind);
   }
@@ -587,9 +694,10 @@ function redraw(){panes.forEach(p => {p.reset(); p.frame(anim.t)});
   if (panes.length) document.querySelector('.mapwrap').style.setProperty('--leg', panes[panes.length-1].el.querySelector('.legend').offsetHeight+'px');
   panes.forEach(p => p.drawBase()); cuePlace()}
 function play(){cancelAnimationFrame(anim.raf); panes.forEach(p=>p.reset());
+  if (introOn){anim.t = 0; panes.forEach(p=>p.frame(0)); return}   // the spread starts when the intro closes
   if (POSTER || matchMedia('(prefers-reduced-motion: reduce)').matches){anim.t=budget*60; panes.forEach(p=>p.frame(anim.t)); cueShow(); return}
-  anim.start = performance.now();
-  const step = now => {anim.t = (now-anim.start)/SIM_MIN_MS*60; panes.forEach(p=>p.frame(anim.t)); if (anim.t < budget*60) anim.raf = requestAnimationFrame(step); else cueShow()};
+  anim.start = performance.now(); cueShow();
+  const step = now => {anim.t = (now-anim.start)/SIM_MIN_MS*60; panes.forEach(p=>p.frame(anim.t)); if (anim.t < budget*60) anim.raf = requestAnimationFrame(step)};
   anim.raf = requestAnimationFrame(step);
 }
 
@@ -697,7 +805,7 @@ async function run(){
   res = {P, C, pt: edgeTimes(P.T, 1, e=>net.len[e]/WALK), walk: P.walkOnly, mult,
     car: C.park ? edgeTimes(C.T, 1, e=>net.len[e]/WALK) : edgeTimes(C.T, 6, carW), drive: edgeTimes(C.drive, 6, carW)};
   res.best = edgeTimes(best, 7, e=>Math.min(net.len[e]/WALK, carW(e)));
-  stats(); feed(); if (dest) showTrip(); redraw(); play(); saveLink();
+  stats(); feed(); if (dest) showTrip(); redraw(); play(); saveLink(); showHint();
 }
 
 // ---------- interaction ----------
@@ -719,11 +827,14 @@ $('maps').addEventListener('wheel', ev => {ev.preventDefault(); const p=paneAt(e
 function zoomAt(f, px, py, p){const wx=view.cx+(px-p.W/2)/view.s, wy=view.cy-(py-p.H/2)/view.s; view.s=Math.max(0.005,Math.min(2,view.s*f));
   view.cx=wx-(px-p.W/2)/view.s; view.cy=wy+(py-p.H/2)/view.s; schedule()}
 // name a pin after the nearest named place, if one is close
+// m: the nearest of the 18 marked places (it drops out of the places table when the start is on it);
+// g: the nearest named place or neighbourhood, which only names the start ("near Pangrati")
 function pinOf(o){let best=-1, bd=3000; meta.marks.forEach((m,i)=>{const d=Math.hypot(m.x-o.x, m.y-o.y); if (d<bd){bd=d; best=i}});
-  return {m:best, near:bd>=300}}
-function originLabel(){const {m, near} = origin.pin; if (m < 0) return tr('pin'); const mk = meta.marks[m];
-  if (!near) return placeName(mk);
-  return LANG==='el' ? (PLACE_EL[mk.name] ? PLACE_EL[mk.name][1] : 'κοντά σε ' + placeName(mk)) : tr('near', mk.name)}
+  let g=-1, gd=2500; GAZ.forEach((p,i)=>{const d=Math.hypot(p.x-o.x, p.y-o.y); if (d<gd){gd=d; g=i}});
+  return {m:best, near:bd>=300, g, gnear:gd>=300}}
+function originLabel(){const {g, gnear} = origin.pin; if (g < 0) return tr('pin'); const p = GAZ[g];
+  if (LANG==='el') return gnear ? 'κοντά ' + p.at : p.el;
+  return gnear ? tr('near', p.en) : p.en}
 // ---------- shareable links: start, departure, view, budget, car options and trip destination live in the URL ----------
 const DEF = {dep:8*3600, budget:45, view:'pt', traffic:'typ', park:'1'};
 const hhmm = t => hm(t).replace(':','');
@@ -750,6 +861,8 @@ function readLink(){const q = new URLSearchParams(location.search), xy = v => {c
   const d = xy(q.get('to')); if (d) dest = d;
   document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === viewMode));
   document.querySelectorAll('[data-b]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.b === budget));
+  const on = document.querySelector('[data-v][aria-pressed=true]'), row = on.parentElement;
+  row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - 24;
   showHint(); carOpts(); setTitle()}
 $('share').addEventListener('click', async () => {saveLink(); const url = location.href, btn = $('share'), was = btn.innerHTML;
   try {
@@ -760,7 +873,7 @@ $('share').addEventListener('click', async () => {saveLink(); const url = locati
 $('lang').addEventListener('click', () => {
   LANG = LANG==='el' ? 'en' : 'el'; localStorage.setItem('lang', LANG); applyStatic();
   if (depGroups.length){depGroups[0].label = tr('day'); depGroups[1].label = tr('night')}
-  showHint(); saveLink(); setTitle(); if (cue) cue.textContent = cueText();
+  showHint(); saveLink(); setTitle(); if (cue) cue.replaceChildren(...cueText()); introLangText();
   if (net){layout(); if (res){stats(); if (dest) showTrip()}}});
 // ---------- save the map as a PNG: title, start and time on top, legend and credits on the image ----------
 async function saveImage(){
@@ -822,19 +935,22 @@ function locate(){
     origin = {x, y, pin:pinOf({x, y})}; clearTrip(); view.cx = x; view.cy = y; run();
   }, err => toast(err.code === 1 ? tr('locDenied') : tr('locFail')), {enableHighAccuracy:false, timeout:10000, maximumAge:60000});
 }
-// ---------- cue: once the first spread has played, a label at the start says it can be moved; the first tap on the map removes it ----------
-let cue = null, cueDone = false;
-const cueText = () => tr(matchMedia('(pointer: coarse)').matches ? 'cueTap' : 'cueClick');
+// ---------- cue: as the first spread starts, a label at the start names it and says it can be moved; the first tap on the map removes it.
+// Once the visitor has moved the start, this device remembers it (localStorage "startTip") and later visits only show the plain pin label ----------
+let cue = null, cueDone = localStorage.getItem('startTip') === '1';
+const cueText = () => {const b = document.createElement('b'), s = document.createElement('span');
+  b.textContent = tr('startLbl', origin.pin.g<0 ? '' : originLabel()); s.textContent = tr(matchMedia('(pointer: coarse)').matches ? 'cueTap2' : 'cueClick2'); return [b, s]};
 function cueShow(){if (cueDone || cue) return;
   if (POSTER || dest || clickMode !== 'start'){cueDone = true; return}
-  cue = document.createElement('div'); cue.className = 'cue'; cue.setAttribute('role', 'status'); cue.textContent = cueText();
+  cue = document.createElement('div'); cue.className = 'cue'; cue.setAttribute('role', 'status'); cue.replaceChildren(...cueText());
   document.querySelector('.mapwrap').append(cue); cuePlace(); requestAnimationFrame(() => cue && cue.classList.add('on'))}
 function cuePlace(){if (!cue || !panes.length) return;
   const p = panes[0], x = p.X(origin.x), y = p.Y(origin.y), w = cue.offsetWidth, h = cue.offsetHeight;
   const cx = Math.max(w/2+8, Math.min(p.W-w/2-8, x)), below = y-h-18 < 8;
   cue.style.left = cx+'px'; cue.style.top = (below ? y+18 : y-18-h)+'px'; cue.style.setProperty('--dx', (x-cx)+'px'); cue.classList.toggle('below', below);
   cue.style.visibility = x<0 || x>p.W || y<0 || y>p.H ? 'hidden' : ''}
-function cueEnd(){cueDone = true; if (cue){cue.remove(); cue = null}}
+function cueEnd(){const had = cue; cueDone = true; try {localStorage.setItem('startTip', '1')} catch (e) {}
+  if (had){cue.remove(); cue = null; panes.forEach(p => p.frame(anim.t))}}
 let pend=0; function schedule(){if(pend)return; pend=requestAnimationFrame(()=>{pend=0; redraw()})}
 const group = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed', x===b)); fn(b)}));
@@ -856,7 +972,13 @@ $('now').addEventListener('click', () => {if (!meta) return; dep=nowDep(); using
 $('traffic').addEventListener('change', run); $('park').addEventListener('change', run);
 $('play').addEventListener('click', play);
 // explanation line: the hovered/focused control, otherwise the current view
+// the start as it reads after "from" (English) or "με αφετηρία" (Greek, which needs the article: "το Σύνταγμα")
+function startPhrase(){const {g, gnear} = origin.pin; if (g<0) return (LANG==='el' ? 'το ' : '') + tr('pin'); if (LANG!=='el' || gnear) return originLabel();
+  return GAZ[g].the}
+function caption(){const pk = $('park').value==='1';
+  return tr('cap.' + viewMode, startPhrase(), hm(dep), tr('capTr')[$('traffic').value], pk)}
 function showHint(el){
+  if (!el && meta){$('hint').textContent = caption(); return}
   el = el || document.querySelector('[data-v][aria-pressed=true]');
   const name = (el.querySelector('.t, [data-i]') || el).textContent.trim();
   const b = document.createElement('b'); b.textContent = name;
@@ -870,12 +992,62 @@ showHint();
 // traffic and parking only matter when a car map is on screen
 function carOpts(){const on = ['car','both','diff'].includes(viewMode); document.querySelectorAll('[data-car]').forEach(l => l.hidden = !on)}
 carOpts();
+const fadeRow = r => {r.classList.toggle('fl', r.scrollLeft > 2); r.classList.toggle('fr', r.scrollLeft + r.clientWidth < r.scrollWidth - 2)};
+document.querySelectorAll('.seg.big, .presets').forEach(r => {r.addEventListener('scroll', () => fadeRow(r), {passive:true}); new ResizeObserver(() => fadeRow(r)).observe(r)});
 new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight+'px')).observe(document.querySelector('header'));
 const ro = new ResizeObserver(() => {if(!net||!panes.length)return; panes.forEach(p=>p.resize()); redraw()}); ro.observe($('maps'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => net && redraw());
 new MutationObserver(() => net && redraw()).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
+// ---------- intro: shown on the first visit (remembered on this device as localStorage "intro"), and again from the "?" button ----------
+let introOn = false, introRaf = 0;
+const introLangText = () => {const b = $('introLang'), m = $('lang'); b.textContent = m.textContent; b.lang = m.lang; b.setAttribute('aria-label', m.getAttribute('aria-label'))};
+// the demo: a small street grid around a start point, with one metro line; streets colour by the minute you reach them, as on the map
+function introDemo(){
+  const cv = $('introC'), D = Math.min(2, devicePixelRatio||1), S = cv.getBoundingClientRect().width || 300; cv.width = cv.height = S*D;
+  const c = cv.getContext('2d'); c.setTransform(D*S/300, 0, 0, D*S/300, 0, 0);
+  const N = 9, G = 32, O = 22, P = (r, k) => [O + k*G + 5*Math.sin(r*1.7 + k*0.9), O + r*G + 5*Math.cos(k*1.3 + r*0.7)];   // gently bent streets
+  const id = (r, k) => r*N + k, xy = [], E = [];
+  for (let r=0;r<N;r++) for (let k=0;k<N;k++){xy.push(P(r,k)); if (k<N-1) E.push([id(r,k), id(r,k+1), 6]); if (r<N-1) E.push([id(r,k), id(r+1,k), 6])}
+  const ST = [id(6,1), id(5,3), id(3,5), id(1,7)], start = id(6,2);   // metro stations; the start is one block from the first
+  const T = new Array(N*N).fill(Infinity); T[start] = 0;
+  // walking: 6 min a block; the metro: 3 min to wait and board, then 2 min a station
+  for (let it=0; it<60; it++){
+    for (const [a,b,w] of E){if (T[a]+w < T[b]) T[b] = T[a]+w; if (T[b]+w < T[a]) T[a] = T[b]+w}
+    ST.forEach((a,i) => ST.forEach((b,j) => {const r = T[a] + 3 + 2*Math.abs(i-j); if (i !== j && r < T[b]) T[b] = r}))}
+  const col = n => css(n), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = performance.now();
+  const draw = now => {
+    let m = still ? 45 : ((now - t0)/110); if (m > 62){t0 = now; m = 0} const lim = Math.min(45, m);
+    c.clearRect(0,0,300,300); c.lineCap = 'round';
+    c.strokeStyle = col('--street'); c.lineWidth = 3; c.beginPath(); for (const [a,b] of E){c.moveTo(...xy[a]); c.lineTo(...xy[b])} c.stroke();
+    c.setLineDash([6,4]); c.strokeStyle = '#ed1c24'; c.globalAlpha = .55; c.lineWidth = 3; c.beginPath(); ST.forEach((s,i) => i ? c.lineTo(...xy[s]) : c.moveTo(...xy[s])); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+    c.lineWidth = 4;
+    for (const [a,b,w] of E){const ta = T[a], tb = T[b], fa = Math.max(0, Math.min(1, (lim-ta)/w)), fb = Math.max(0, Math.min(1, (lim-tb)/w)); if (!fa && !fb) continue;
+      c.strokeStyle = timeCol(Math.min(ta,tb)); c.beginPath(); const [ax,ay] = xy[a], [bx,by] = xy[b];
+      if (fa+fb >= 1){c.moveTo(ax,ay); c.lineTo(bx,by)} else {if (fa){c.moveTo(ax,ay); c.lineTo(ax+(bx-ax)*fa, ay+(by-ay)*fa)} if (fb){c.moveTo(bx,by); c.lineTo(bx+(ax-bx)*fb, by+(ay-by)*fb)}}
+      c.stroke()}
+    c.lineWidth = 2; for (const s of ST){c.fillStyle = col('--bg'); c.strokeStyle = col('--ink'); c.beginPath(); c.arc(...xy[s], 4.5, 0, 7); c.fill(); c.stroke()}
+    const [sx,sy] = xy[start]; c.fillStyle = col('--ink'); c.beginPath(); c.arc(sx,sy,8,0,7); c.fill(); c.fillStyle = col('--bg'); c.beginPath(); c.arc(sx,sy,3.4,0,7); c.fill();
+    c.font = '800 26px Commissioner,system-ui'; c.textAlign = 'right'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = col('--panel'); const txt = tr('clk', Math.floor(lim));
+    c.strokeText(txt, 290, 274); c.fillStyle = col('--ink'); c.fillText(txt, 290, 274);
+    if (!still && introOn) introRaf = requestAnimationFrame(draw)};
+  cancelAnimationFrame(introRaf); introRaf = requestAnimationFrame(draw);
+}
+function introOpen(){introOn = true; introLangText(); $('intro').hidden = false; document.body.style.overflow = 'hidden';
+  cancelAnimationFrame(anim.raf); if (panes.length){anim.t = 0; panes.forEach(p=>{p.reset(); p.frame(0)})}
+  introDemo(); $('introGo').focus()}
+function introClose(){if (!introOn) return; introOn = false; cancelAnimationFrame(introRaf); $('intro').hidden = true; document.body.style.overflow = '';
+  try {localStorage.setItem('intro', '1')} catch (e) {}
+  if (res) play(); $('help').focus({preventScroll:true})}
+$('introGo').addEventListener('click', introClose);
+$('help').addEventListener('click', introOpen);
+$('introLang').addEventListener('click', () => {$('lang').click(); introDemo()});
+$('intro').addEventListener('click', ev => {if (ev.target === $('intro')) introClose()});
+document.addEventListener('keydown', ev => {if (!introOn) return; if (ev.key === 'Escape') introClose();
+  if (ev.key === 'Tab'){const f = [$('introLang'), $('introGo'), $('introWhy')], i = f.indexOf(document.activeElement); ev.preventDefault(); f[(i + (ev.shiftKey ? f.length-1 : 1)) % f.length].focus()}});
 const POSTER = new URLSearchParams(location.search).has('poster');
+if (!POSTER && localStorage.getItem('intro') !== '1') introOpen();
 if (POSTER){document.body.classList.add('poster');
   const c=document.createElement('div'); c.className='pcard';
   c.innerHTML='<h1>How far can you reach in 45 minutes?</h1><p>Athens by public transport, street by street. Compared with the car, at any hour of a working day.</p><div class="ramp"></div><div class="ticks"><span>0</span><span>15</span><span>30</span><span>45 min</span></div><p class="url">athens-transit-reach.vercel.app</p>';
