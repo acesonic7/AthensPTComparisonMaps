@@ -52,7 +52,7 @@ h1{font-size:clamp(24px,2.8vw,34px);line-height:1.05;margin:0;font-weight:800;te
 .sub{color:var(--mute);margin:4px 0 0;font-size:15px}
 .corner{display:flex;align-items:center;gap:8px;flex:none}
 .why{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
-.why .ws{display:none}.why:hover{background:var(--panel)}.why:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+.why:hover{background:var(--panel)}.why:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .lang{min-height:38px;padding:0 12px;font-size:14px;flex:none}
 .ic{margin-right:6px}
@@ -141,8 +141,29 @@ td.win{font-weight:800}
 .foot{padding:18px max(3vw,16px) 26px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .foot p{margin:0 0 4px}.foot b{color:var(--ink)}.foot a{color:inherit;text-underline-offset:3px}.foot a:hover{color:var(--ink)}
 .foot .small{font-size:13px}
+/* intro: a card over the page on the first visit, with a small live demo of the idea */
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;overflow:auto;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.intro[hidden]{display:none}
+.icard{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 44px rgb(0 0 0/.2);width:min(880px,100%);display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;padding:30px}
+.idemo canvas{width:300px;height:300px;display:block;border-radius:12px;background:var(--panel)}
+.icap{font-size:13px;line-height:1.45;color:var(--mute);margin:10px 0 0}
+.itext h2{font-size:clamp(26px,3vw,36px);line-height:1.05;font-weight:800;margin:0 56px 8px 0;text-wrap:balance}
+.ilead{color:var(--mute);margin:0 0 18px;font-size:16px}
+.isteps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.isteps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4}
+.isteps i{font-style:normal;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.igo{background:var(--ink);color:var(--bg);min-height:50px;font-size:17px;font-weight:700;padding:0 24px;border-color:var(--ink)}
+.iact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.iact .why{min-height:50px;padding:0 16px;font-size:15px}
+.ilang{position:absolute;right:18px;top:18px;min-height:38px;padding:0 12px;font-size:14px}
+.help{min-height:38px;min-width:38px;padding:0;font-size:16px;font-weight:700}
+@media(max-width:760px){.intro{place-items:start center;padding:10px}
+  .icard{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 18px 20px}
+  .idemo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;order:2}.itext{display:contents}
+  .itext h2{order:0;margin:0 64px 0 0;font-size:25px}.ilead{order:1;margin:0;font-size:15px}.isteps{order:3;margin:0;gap:10px}.isteps li{font-size:14px}
+  .iact{order:4;gap:10px}.igo{flex:1 1 auto}
+  .idemo canvas{width:132px;height:132px}.icap{margin:0}.ilang{right:14px;top:14px}}
 /* poster mode (?poster): a 1200×630 still used as the social preview image */
-body.poster header,body.poster .below,body.poster #trip,body.poster .foot,body.poster .mapctl,body.poster .zoom,body.poster .clock{display:none}
+body.poster .intro,body.poster header,body.poster .below,body.poster #trip,body.poster .foot,body.poster .mapctl,body.poster .zoom,body.poster .clock{display:none}
 body.poster .maps{border:0}body.poster .pane{height:100vh;min-height:0}
 .pcard{position:absolute;left:44px;top:44px;width:430px;z-index:3;background:var(--bg);padding:26px 28px 24px;border-radius:16px;box-shadow:0 2px 18px rgb(0 0 0/.12)}
 .pcard h1{font-size:46px;line-height:1.02;margin:0 0 12px}
@@ -152,7 +173,7 @@ body.poster .maps{border:0}body.poster .pane{height:100vh;min-height:0}
 body.poster .legend{display:none}
 @media(max-width:900px){.maps.two{grid-template-columns:minmax(0,1fr)}.maps.two .pane{height:52vh;min-height:340px}.maps.two .pane+.pane{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.below{grid-template-columns:minmax(0,1fr)}.legend{width:calc(100% - 32px)}
-  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{display:none}.why .wl{display:none}.why .ws{display:inline}
+  header{padding:10px 12px 8px;gap:8px}h1{font-size:22px}.sub{display:none}.corner .why{display:none}
   .top,.opts{gap:8px 10px}
   .seg.big,.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
   .seg.big button,.presets button{white-space:nowrap;flex:none}
@@ -183,7 +204,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       <h1 id="title" data-i="title">How far can you reach in 45 minutes?</h1>
       <p class="sub"><span class="desc" data-i="desc">From any point in Athens, by public transport or by car, at any time of a working day. Click the map to move the start.</span></p>
     </div>
-    <div class="corner"><a href="about.html" class="why"><span class="wl" data-i="why">Why this map →</span><span class="ws" data-i="why.s">About</span></a><button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button></div>
+    <div class="corner"><a href="about.html" class="why"><span data-i="why">Why this map →</span></a><button id="help" class="ghost help" data-ia="help.a" aria-label="How to read this map">?</button><button id="lang" class="ghost lang" lang="el" aria-label="Ελληνικά">ΕΛ</button></div>
   </div>
   <div class="top">
   <div class="seg big" role="group" aria-label="Map view" data-ia="ga.view">
@@ -227,6 +248,22 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   </div>
 </section>
 <footer class="foot"><p data-i="foot1"><b>Ioannis Tsouros</b> · <a href="https://www.jtsouros.site/">Website</a> · <a href="https://github.com/acesonic7">GitHub</a> · <a href="https://www.linkedin.com/in/ioannis-tsouros-ba582243">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=nahTqW0AAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/acesonic7/AthensPTComparisonMaps">Source code</a> · <a href="about.html">About this map</a></p><p class="small" data-i="foot2">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Timetables: OASA, STASY, Hellenic Train</p></footer>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+  <div class="icard">
+    <button class="ghost ilang" id="introLang"></button>
+    <div class="idemo"><canvas id="introC" aria-hidden="true"></canvas><p class="icap" data-i="in.cap">Each street takes the colour of the minute you could get there. Along the metro line the colour jumps ahead: that is public transport at work.</p></div>
+    <div class="itext">
+      <h2 id="introT" data-i="in.t">Athens, minute by minute</h2>
+      <p class="ilead" data-i="in.lead">How far can you get from one spot in 45 minutes: by bus, metro, tram and train, or by car?</p>
+      <ol class="isteps">
+        <li><i style="background:var(--c0)">1</i><span data-i="in.s1"><b>Pick a start.</b> The ringed dot is where you set off. Click or tap anywhere on the map to move it.</span></li>
+        <li><i style="background:var(--c1)">2</i><span data-i="in.s2"><b>Watch the minutes.</b> Streets light up in the order you could reach them: blue first, then magenta, orange at 45 minutes.</span></li>
+        <li><i style="background:var(--c2)">3</i><span data-i="in.s3"><b>Compare.</b> Switch to Car (parking included) or “Which is faster” to see where public transport wins, and change the time of day.</span></li>
+      </ol>
+      <div class="iact"><button class="igo" id="introGo" data-i="in.go">Show me the map</button><a href="about.html" class="why" id="introWhy"><span data-i="why">Why this map →</span></a></div>
+    </div>
+  </div>
+</div>
 <script>
 {
 const WALK = 1.33, BOARD = 60, SIM_MIN_MS = 190;
@@ -240,7 +277,7 @@ let LANG = ['el','en'].includes(qLang) ? qLang : (localStorage.getItem('lang') =
 const EL_STATIC = {
   'title':'Πόσο μακριά μπορείς να φτάσεις σε 45 λεπτά;',
   'desc':'Από οποιοδήποτε σημείο της Αθήνας, με ΜΜΜ ή με αυτοκίνητο, οποιαδήποτε ώρα μιας εργάσιμης. Πάτα στον χάρτη για να αλλάξεις αφετηρία. ',
-  'why':'Γιατί αυτός ο χάρτης →', 'why.s':'Σχετικά',
+  'why':'Γιατί αυτός ο χάρτης →',
   'ga.view':'Προβολή χάρτη', 'ga.budget':'Χρονικό όριο', 'ga.presets':'Γρήγορες ώρες αναχώρησης', 'ga.click':'Τι κάνει ένα κλικ στον χάρτη',
   'v.pt':'ΜΜΜ', 'v.pt.h':'Χρόνος διαδρομής ως κάθε δρόμο, με τα πόδια και με λεωφορείο, τρόλεϊ, μετρό, τραμ και Προαστιακό, με βάση τα πραγματικά δρομολόγια.',
   'v.car':'Αυτοκίνητο', 'v.car.h':'Χρόνος διαδρομής με αυτοκίνητο, με μοντέλο κυκλοφορίας, μαζί με την αναζήτηση θέσης στάθμευσης και το περπάτημα ως την πόρτα. Αχνοί δρόμοι: απλώς περνάς οδηγώντας. Έντονοι: μπορείς να παρκάρεις και να φτάσεις με τα πόδια.',
@@ -261,6 +298,14 @@ const EL_STATIC = {
   'park':'Στάθμευση', 'park.h':'Με αναζήτηση: βρίσκεις θέση κοντά στον προορισμό και περπατάς ως την πόρτα. Χωρίς: το αυτοκίνητο σταματά ακριβώς στον προορισμό.',
   'pk.1':'Με αναζήτηση + περπάτημα', 'pk.0':'Χωρίς (πόρτα-πόρτα)',
   'loading':'Φόρτωση δρόμων και δρομολογίων…',
+  'help.a':'Πώς διαβάζεται ο χάρτης',
+  'in.t':'Η Αθήνα, λεπτό προς λεπτό',
+  'in.lead':'Πόσο μακριά φτάνεις από ένα σημείο σε 45 λεπτά: με λεωφορείο, μετρό, τραμ και τρένο, ή με αυτοκίνητο;',
+  'in.s1':'<b>Διάλεξε αφετηρία.</b> Η κουκκίδα με τον δακτύλιο είναι το σημείο εκκίνησης. Πάτα οπουδήποτε στον χάρτη για να τη μετακινήσεις.',
+  'in.s2':'<b>Δες τα λεπτά να περνούν.</b> Οι δρόμοι φωτίζονται με τη σειρά που μπορείς να φτάσεις εκεί: πρώτα μπλε, μετά ματζέντα, πορτοκαλί στα 45 λεπτά.',
+  'in.s3':'<b>Σύγκρινε.</b> Γύρνα σε Αυτοκίνητο (μαζί με στάθμευση) ή «Τι είναι πιο γρήγορο» για να δεις πού κερδίζουν τα ΜΜΜ, και άλλαξε ώρα της μέρας.',
+  'in.cap':'Κάθε δρόμος παίρνει το χρώμα του λεπτού που μπορείς να φτάσεις εκεί. Κατά μήκος του μετρό το χρώμα πηδάει μπροστά: αυτή είναι η δουλειά των ΜΜΜ.',
+  'in.go':'Δείξε μου τον χάρτη',
   'c.start':'Το κλικ ορίζει αφετηρία', 'c.start.h':'Πάτα στον χάρτη για να μετακινήσεις την αφετηρία.',
   'c.trip':'Το κλικ δείχνει διαδρομή', 'c.trip.h':'Πάτα στον χάρτη για να συγκρίνεις βήμα βήμα τις δύο διαδρομές ως εκείνο το σημείο.',
   'area.h':'Έκταση που φτάνεις',
@@ -365,6 +410,7 @@ function applyStatic(){
   document.querySelectorAll('[data-ia]').forEach(el => {const k = el.dataset.ia; if (!(k in EN_STATIC)) EN_STATIC[k] = el.getAttribute('aria-label'); el.setAttribute('aria-label', pick(k))});
   document.querySelectorAll('a[href^="about.html"]').forEach(a => {const h = a.dataset.h, el = LANG==='el';
     a.setAttribute('href', 'about.html' + (el ? '?lang=el' : '') + (h ? '#' + h + (el ? '-el' : '') : ''))});
+  const q = document.getElementById('help'); q.title = q.getAttribute('aria-label');
   document.documentElement.lang = LANG; document.title = tr('docTitle');
   const b = document.getElementById('lang'); b.textContent = LANG==='el' ? 'EN' : 'ΕΛ'; b.lang = LANG==='el' ? 'en' : 'el'; b.setAttribute('aria-label', LANG==='el' ? 'English' : 'Ελληνικά');
 }
@@ -648,6 +694,7 @@ function redraw(){panes.forEach(p => {p.reset(); p.frame(anim.t)});
   if (panes.length) document.querySelector('.mapwrap').style.setProperty('--leg', panes[panes.length-1].el.querySelector('.legend').offsetHeight+'px');
   panes.forEach(p => p.drawBase()); cuePlace()}
 function play(){cancelAnimationFrame(anim.raf); panes.forEach(p=>p.reset());
+  if (introOn){anim.t = 0; panes.forEach(p=>p.frame(0)); return}   // the spread starts when the intro closes
   if (POSTER || matchMedia('(prefers-reduced-motion: reduce)').matches){anim.t=budget*60; panes.forEach(p=>p.frame(anim.t)); cueShow(); return}
   anim.start = performance.now(); cueShow();
   const step = now => {anim.t = (now-anim.start)/SIM_MIN_MS*60; panes.forEach(p=>p.frame(anim.t)); if (anim.t < budget*60) anim.raf = requestAnimationFrame(step)};
@@ -826,7 +873,7 @@ $('share').addEventListener('click', async () => {saveLink(); const url = locati
 $('lang').addEventListener('click', () => {
   LANG = LANG==='el' ? 'en' : 'el'; localStorage.setItem('lang', LANG); applyStatic();
   if (depGroups.length){depGroups[0].label = tr('day'); depGroups[1].label = tr('night')}
-  showHint(); saveLink(); setTitle(); if (cue) cue.replaceChildren(...cueText());
+  showHint(); saveLink(); setTitle(); if (cue) cue.replaceChildren(...cueText()); introLangText();
   if (net){layout(); if (res){stats(); if (dest) showTrip()}}});
 // ---------- save the map as a PNG: title, start and time on top, legend and credits on the image ----------
 async function saveImage(){
@@ -952,7 +999,55 @@ const ro = new ResizeObserver(() => {if(!net||!panes.length)return; panes.forEac
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => net && redraw());
 new MutationObserver(() => net && redraw()).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
+// ---------- intro: shown on the first visit (remembered on this device as localStorage "intro"), and again from the "?" button ----------
+let introOn = false, introRaf = 0;
+const introLangText = () => {const b = $('introLang'), m = $('lang'); b.textContent = m.textContent; b.lang = m.lang; b.setAttribute('aria-label', m.getAttribute('aria-label'))};
+// the demo: a small street grid around a start point, with one metro line; streets colour by the minute you reach them, as on the map
+function introDemo(){
+  const cv = $('introC'), D = Math.min(2, devicePixelRatio||1), S = cv.getBoundingClientRect().width || 300; cv.width = cv.height = S*D;
+  const c = cv.getContext('2d'); c.setTransform(D*S/300, 0, 0, D*S/300, 0, 0);
+  const N = 9, G = 32, O = 22, P = (r, k) => [O + k*G + 5*Math.sin(r*1.7 + k*0.9), O + r*G + 5*Math.cos(k*1.3 + r*0.7)];   // gently bent streets
+  const id = (r, k) => r*N + k, xy = [], E = [];
+  for (let r=0;r<N;r++) for (let k=0;k<N;k++){xy.push(P(r,k)); if (k<N-1) E.push([id(r,k), id(r,k+1), 6]); if (r<N-1) E.push([id(r,k), id(r+1,k), 6])}
+  const ST = [id(6,1), id(5,3), id(3,5), id(1,7)], start = id(6,2);   // metro stations; the start is one block from the first
+  const T = new Array(N*N).fill(Infinity); T[start] = 0;
+  // walking: 6 min a block; the metro: 3 min to wait and board, then 2 min a station
+  for (let it=0; it<60; it++){
+    for (const [a,b,w] of E){if (T[a]+w < T[b]) T[b] = T[a]+w; if (T[b]+w < T[a]) T[a] = T[b]+w}
+    ST.forEach((a,i) => ST.forEach((b,j) => {const r = T[a] + 3 + 2*Math.abs(i-j); if (i !== j && r < T[b]) T[b] = r}))}
+  const col = n => css(n), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = performance.now();
+  const draw = now => {
+    let m = still ? 45 : ((now - t0)/110); if (m > 62){t0 = now; m = 0} const lim = Math.min(45, m);
+    c.clearRect(0,0,300,300); c.lineCap = 'round';
+    c.strokeStyle = col('--street'); c.lineWidth = 3; c.beginPath(); for (const [a,b] of E){c.moveTo(...xy[a]); c.lineTo(...xy[b])} c.stroke();
+    c.setLineDash([6,4]); c.strokeStyle = '#ed1c24'; c.globalAlpha = .55; c.lineWidth = 3; c.beginPath(); ST.forEach((s,i) => i ? c.lineTo(...xy[s]) : c.moveTo(...xy[s])); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+    c.lineWidth = 4;
+    for (const [a,b,w] of E){const ta = T[a], tb = T[b], fa = Math.max(0, Math.min(1, (lim-ta)/w)), fb = Math.max(0, Math.min(1, (lim-tb)/w)); if (!fa && !fb) continue;
+      c.strokeStyle = timeCol(Math.min(ta,tb)); c.beginPath(); const [ax,ay] = xy[a], [bx,by] = xy[b];
+      if (fa+fb >= 1){c.moveTo(ax,ay); c.lineTo(bx,by)} else {if (fa){c.moveTo(ax,ay); c.lineTo(ax+(bx-ax)*fa, ay+(by-ay)*fa)} if (fb){c.moveTo(bx,by); c.lineTo(bx+(ax-bx)*fb, by+(ay-by)*fb)}}
+      c.stroke()}
+    c.lineWidth = 2; for (const s of ST){c.fillStyle = col('--bg'); c.strokeStyle = col('--ink'); c.beginPath(); c.arc(...xy[s], 4.5, 0, 7); c.fill(); c.stroke()}
+    const [sx,sy] = xy[start]; c.fillStyle = col('--ink'); c.beginPath(); c.arc(sx,sy,8,0,7); c.fill(); c.fillStyle = col('--bg'); c.beginPath(); c.arc(sx,sy,3.4,0,7); c.fill();
+    c.font = '800 26px Commissioner,system-ui'; c.textAlign = 'right'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = col('--panel'); const txt = tr('clk', Math.floor(lim));
+    c.strokeText(txt, 290, 274); c.fillStyle = col('--ink'); c.fillText(txt, 290, 274);
+    if (!still && introOn) introRaf = requestAnimationFrame(draw)};
+  cancelAnimationFrame(introRaf); introRaf = requestAnimationFrame(draw);
+}
+function introOpen(){introOn = true; introLangText(); $('intro').hidden = false; document.body.style.overflow = 'hidden';
+  cancelAnimationFrame(anim.raf); if (panes.length){anim.t = 0; panes.forEach(p=>{p.reset(); p.frame(0)})}
+  introDemo(); $('introGo').focus()}
+function introClose(){if (!introOn) return; introOn = false; cancelAnimationFrame(introRaf); $('intro').hidden = true; document.body.style.overflow = '';
+  try {localStorage.setItem('intro', '1')} catch (e) {}
+  if (res) play(); $('help').focus({preventScroll:true})}
+$('introGo').addEventListener('click', introClose);
+$('help').addEventListener('click', introOpen);
+$('introLang').addEventListener('click', () => {$('lang').click(); introDemo()});
+$('intro').addEventListener('click', ev => {if (ev.target === $('intro')) introClose()});
+document.addEventListener('keydown', ev => {if (!introOn) return; if (ev.key === 'Escape') introClose();
+  if (ev.key === 'Tab'){const f = [$('introLang'), $('introGo'), $('introWhy')], i = f.indexOf(document.activeElement); ev.preventDefault(); f[(i + (ev.shiftKey ? f.length-1 : 1)) % f.length].focus()}});
 const POSTER = new URLSearchParams(location.search).has('poster');
+if (!POSTER && localStorage.getItem('intro') !== '1') introOpen();
 if (POSTER){document.body.classList.add('poster');
   const c=document.createElement('div'); c.className='pcard';
   c.innerHTML='<h1>How far can you reach in 45 minutes?</h1><p>Athens by public transport, street by street. Compared with the car, at any hour of a working day.</p><div class="ramp"></div><div class="ticks"><span>0</span><span>15</span><span>30</span><span>45 min</span></div><p class="url">athens-transit-reach.vercel.app</p>';
